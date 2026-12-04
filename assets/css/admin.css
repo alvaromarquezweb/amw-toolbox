@@ -12,14 +12,14 @@
 	display: flex;
 	align-items: center;
 	gap: 16px;
-	margin: 12px 0 16px;
+	margin: 8px 0 10px;
 }
 .amw-settings .amw-brand-chip {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 56px;
-	height: 56px;
+	width: 48px;
+	height: 48px;
 	background: #0a0a0a;
 	border-radius: 12px;
 	flex: 0 0 auto;
@@ -50,7 +50,7 @@
 
 /* ── Tabs ── */
 .amw-settings .amw-tabs {
-	margin-bottom: 20px;
+	margin-bottom: 12px;
 }
 .amw-settings .amw-tab-panel {
 	display: none;
@@ -93,4 +93,803 @@
 }
 .amw-modal-actions .button {
 	margin-left: 8px;
+}
+/* ── Search, counters and option groups ── */
+.amw-settings .amw-hide {
+	display: none !important;
+}
+.amw-settings .amw-search {
+	position: relative;
+	margin: 0;
+}
+.amw-settings .amw-search .dashicons {
+	position: absolute;
+	top: 50%;
+	left: 8px;
+	transform: translateY(-50%);
+	color: #646970;
+	pointer-events: none;
+}
+.amw-settings .amw-search input[type="search"] {
+	padding-left: 32px;
+}
+.amw-settings .amw-search input[type="search"] {
+	width: 320px;
+	max-width: 100%;
+}
+.amw-settings .amw-count {
+	display: inline-block;
+	min-width: 18px;
+	margin-left: 6px;
+	padding: 0 6px;
+	border-radius: 9px;
+	background: #dcdcde;
+	color: #1d2327;
+	font-size: 11px;
+	font-weight: 400;
+	line-height: 18px;
+	text-align: center;
+}
+.amw-settings .nav-tab-active .amw-count {
+	background: #2271b1;
+	color: #fff;
+}
+#amw-search-empty {
+	margin: 0 0 16px;
+	color: #50575e;
+}
+/* While searching, every settings panel shows at once (only the matches),
+   labelled with the tab it belongs to. Maintenance has nothing to search. */
+.amw-settings.amw-searching .amw-tab-panel {
+	display: block;
+}
+.amw-settings.amw-searching .amw-tab-panel[data-amw-panel="tools"],
+.amw-settings.amw-searching .amw-tab-panel.amw-nomatch {
+	display: none;
+}
+.amw-settings.amw-searching .amw-tab-panel::before {
+	content: attr(data-amw-tabname);
+	display: block;
+	margin-top: 14px;
+	font-size: 11px;
+	font-weight: 600;
+	color: #646970;
+}
+
+/* ── Compact layout ──
+   Options sit in a responsive grid (two columns when there is room). The
+   checkbox label is the title of each option, so the table's row header is
+   hidden for on/off options (the markup is a presentation table anyway).
+   Native controls, focus rings and colours are kept for accessibility. */
+.amw-settings .amw-bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px 16px;
+	margin: 0 0 10px;
+}
+.amw-settings .amw-status {
+	margin: 0;
+	color: #50575e;
+	font-size: 13px;
+}
+.amw-settings .amw-detected {
+	margin-left: 1em;
+}
+.amw-settings .amw-tab-panel h2 {
+	margin: 18px 0 6px;
+	font-size: 15px;
+}
+.amw-settings .amw-tab-panel > h2:first-child {
+	margin-top: 4px;
+}
+.amw-settings .amw-intro {
+	max-width: 720px;
+	margin: 0 0 8px;
+}
+.amw-settings .form-table,
+.amw-settings .form-table tbody {
+	display: block;
+	width: auto;
+	margin: 0;
+}
+.amw-settings .form-table tbody {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+	gap: 0 28px;
+}
+.amw-settings .form-table tr {
+	display: block;
+	padding: 7px 0;
+}
+.amw-settings .form-table tr:not(.amw-row-bool) {
+	grid-column: 1 / -1;
+}
+.amw-settings .form-table th {
+	display: block;
+	width: auto;
+	padding: 0 0 4px;
+	font-size: 13px;
+}
+.amw-settings .form-table td {
+	display: block;
+	margin: 0;
+	padding: 0;
+}
+.amw-settings .form-table tr.amw-row-bool th,
+.amw-settings .form-table tr.amw-row-list th {
+	display: none;
+}
+.amw-settings .form-table .amw-group-row {
+	padding: 14px 0 0;
+}
+.amw-settings .form-table .amw-group-row:first-child {
+	padding-top: 4px;
+}
+.amw-settings .form-table .amw-group-row th {
+	display: block;
+	padding: 0;
+}
+.amw-settings .form-table .amw-group-row h3 {
+	margin: 0;
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .02em;
+	color: #646970;
+}
+.amw-settings .amw-row-bool label {
+	display: flex;
+	align-items: flex-start;
+	gap: 8px;
+	min-height: 24px;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.4;
+	cursor: pointer;
+}
+.amw-settings .amw-row-bool input[type="checkbox"] {
+	flex: 0 0 auto;
+	margin: 1px 0 0;
+}
+.amw-settings .amw-row-bool .description {
+	margin: 2px 0 0 26px;
+	font-size: 12px;
+	line-height: 1.45;
+}
+.amw-settings .amw-row-bool .description {
+	color: #50575e;
+}
+.amw-settings .form-table .description {
+	font-size: 12px;
+	line-height: 1.45;
+}
+.amw-settings .amw-checklist {
+	min-width: 0;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+	gap: 2px 16px;
+}
+.amw-settings .amw-checklist label {
+	display: flex;
+	align-items: flex-start;
+	gap: 6px;
+	padding: 2px 0;
+	font-size: 13px;
+	line-height: 1.4;
+}
+.amw-settings .amw-checklist input[type="checkbox"] {
+	margin: 1px 0 0;
+}
+/* Save bar: always pinned to the bottom of the screen, aligned with the
+   content area (it clears the admin menu: expanded, folded, or hidden on
+   mobile). The page gets bottom padding so nothing hides behind it. */
+.amw-settings {
+	padding-bottom: 72px;
+}
+.amw-settings .amw-submit {
+	position: fixed;
+	right: 0;
+	bottom: 0;
+	left: 160px;
+	z-index: 99;
+	padding: 10px 20px;
+	background: #fff;
+	border-top: 1px solid #c3c4c7;
+	box-shadow: 0 -2px 8px rgba(0, 0, 0, .06);
+}
+body.folded .amw-settings .amw-submit {
+	left: 36px;
+}
+@media (max-width: 960px) {
+	.auto-fold .amw-settings .amw-submit {
+		left: 36px;
+	}
+}
+@media (max-width: 782px) {
+	.auto-fold .amw-settings .amw-submit,
+	body.folded .amw-settings .amw-submit {
+		left: 0;
+	}
+}
+body.rtl .amw-settings .amw-submit {
+	right: 160px;
+	left: 0;
+}
+body.rtl.folded .amw-settings .amw-submit {
+	right: 36px;
+}
+.amw-settings .amw-submit p.submit {
+	margin: 0;
+	padding: 0;
+}
+
+/* ── Cards ──
+   Each group of options is one white card instead of rows divided by lines.
+   The first heading of a tab repeats the side menu, so it is not shown. */
+.amw-settings .amw-tab-panel:not([data-amw-panel="admin"]):not([data-amw-panel="tools"]) > h2:first-child {
+	display: none;
+}
+.amw-settings .amw-content .form-table {
+	margin: 0 0 14px;
+	padding: 6px 18px 10px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+}
+.amw-settings .amw-tab-panel > h2 {
+	margin: 20px 0 8px;
+}
+.amw-settings .amw-tab-panel > h2:first-child {
+	margin-top: 4px;
+}
+.amw-settings .amw-intro {
+	margin: 0 0 8px;
+}
+
+/* ── Vertical tabs ──
+   A sticky side menu on the left and the panels on the right. On narrow
+   screens it folds back into a horizontal, wrapping tab bar. */
+.amw-settings .amw-layout {
+	display: flex;
+	align-items: flex-start;
+	gap: 20px;
+}
+.amw-settings .amw-content {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+.amw-settings .amw-tabs.nav-tab-wrapper {
+	position: sticky;
+	top: 42px;
+	flex: 0 0 190px;
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 0;
+	border-bottom: 0;
+}
+.amw-settings .amw-tabs .nav-tab {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	float: none;
+	margin: 0;
+	padding: 8px 12px;
+	border: 0;
+	border-left: 3px solid transparent;
+	border-radius: 0;
+	background: transparent;
+	color: #2c3338;
+	font-size: 13px;
+	line-height: 1.4;
+}
+.amw-settings .amw-tabs .nav-tab:hover,
+.amw-settings .amw-tabs .nav-tab:focus {
+	background: #fff;
+	color: #135e96;
+}
+.amw-settings .amw-tabs .nav-tab-active,
+.amw-settings .amw-tabs .nav-tab-active:hover,
+.amw-settings .amw-tabs .nav-tab-active:focus {
+	border-left-color: #2271b1;
+	background: #fff;
+	color: #1d2327;
+	font-weight: 600;
+}
+.amw-settings .amw-tabs .amw-count {
+	margin-left: 8px;
+}
+@media (max-width: 782px) {
+	.amw-settings .amw-layout {
+		display: block;
+	}
+	.amw-settings .amw-tabs.nav-tab-wrapper {
+		position: static;
+		flex-direction: row;
+		flex-wrap: wrap;
+		margin-bottom: 12px;
+	}
+	.amw-settings .amw-tabs .nav-tab {
+		border-left: 0;
+		border-bottom: 3px solid transparent;
+	}
+	.amw-settings .amw-tabs .nav-tab-active,
+	.amw-settings .amw-tabs .nav-tab-active:hover,
+	.amw-settings .amw-tabs .nav-tab-active:focus {
+		border-bottom-color: #2271b1;
+	}
+}
+
+.amw-settings.amw-on-tools .amw-submit {
+	display: none;
+}
+.amw-settings.amw-on-tools {
+	padding-bottom: 0;
+}
+
+/* ── Help icons (the "?" next to each option) ── */
+.amw-settings .amw-opt {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+}
+.amw-settings .amw-opt > label {
+	flex: 0 1 auto;
+	min-width: 0;
+}
+/* The icons sit right after the option text: "?" first, then "!" when the
+   option overlaps with another plugin. */
+.amw-settings .amw-icons {
+	display: inline-flex;
+	flex: 0 0 auto;
+	flex-direction: row-reverse;
+	align-items: center;
+}
+.amw-settings .amw-slot {
+	display: contents;
+}
+.amw-settings .amw-help--overlap,
+.amw-settings .amw-help--overlap:hover,
+.amw-settings .amw-help--overlap:focus {
+	color: #2271b1;
+}
+.amw-settings .amw-help--overlap {
+	cursor: pointer;
+}
+/* Labels of non-checkbox rows: the "?" follows the label text. */
+.amw-settings .form-table th .amw-help-wrap {
+	vertical-align: middle;
+}
+.amw-settings .amw-help-wrap {
+	position: relative;
+	display: inline-block;
+	flex: 0 0 auto;
+	vertical-align: middle;
+}
+.amw-settings .amw-help {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 22px;
+	height: 22px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: #646970;
+	cursor: help;
+}
+.amw-settings .amw-help .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+}
+.amw-settings .amw-help:hover,
+.amw-settings .amw-help:focus {
+	color: #2271b1;
+}
+.amw-settings .amw-help:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+.amw-settings .amw-help--warn,
+.amw-settings .amw-help--warn:hover,
+.amw-settings .amw-help--warn:focus {
+	color: #996800;
+}
+.amw-settings .amw-tip {
+	display: none;
+	position: absolute;
+	z-index: 100;
+	top: 100%;
+	left: -10px;
+	width: max-content;
+	max-width: min(360px, 80vw);
+	white-space: normal;
+	margin-top: 6px;
+	padding: 8px 10px;
+	border-radius: 4px;
+	background: #1d2327;
+	color: #fff;
+	font-size: 12px;
+	font-weight: 400;
+	line-height: 1.5;
+	letter-spacing: 0;
+	text-align: left;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+}
+.amw-settings .amw-tip.amw-tip-end {
+	right: -10px;
+	left: auto;
+}
+.amw-settings .amw-help-wrap:hover .amw-tip,
+.amw-settings .amw-help:focus + .amw-tip,
+.amw-settings .amw-help-wrap.amw-open .amw-tip {
+	display: block;
+}
+
+
+/* ── Fields that belong to a toggle ──
+   A parent option spans the full row and its fields sit below it, marked with
+   a thin line on the left, two per line when there is room. */
+.amw-settings .form-table tr.amw-row-parent {
+	grid-column: 1 / -1;
+}
+.amw-settings .form-table tr.amw-row-dep {
+	grid-column: auto;
+}
+.amw-settings .form-table tr.amw-row-parent {
+	margin-bottom: 4px;
+	padding-bottom: 12px;
+	border-bottom: 1px solid #f0f0f1;
+}
+.amw-settings .form-table tr.amw-row-wide {
+	grid-column: 1 / -1;
+}
+.amw-settings .form-table tr.amw-row-wide textarea {
+	width: 100%;
+	max-width: 100%;
+}
+.amw-settings .form-table tr.amw-row-dep input[type="text"],
+.amw-settings .form-table tr.amw-row-dep input[type="url"],
+.amw-settings .form-table tr.amw-row-dep select {
+	width: 100%;
+	max-width: 340px;
+}
+.amw-settings .form-table tr.amw-row-dep .wp-picker-container input[type="text"].wp-color-picker {
+	width: 80px;
+}
+
+/* ── Signature icon picker ── */
+.amw-settings .amw-media {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+.amw-settings .amw-media-preview {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	border: 1px solid #dcdcde;
+	border-radius: 4px;
+	background: #f6f7f7;
+}
+.amw-settings .amw-media-preview[hidden],
+.amw-settings .amw-media [hidden] {
+	display: none;
+}
+.amw-settings .amw-media-preview img {
+	max-width: 32px;
+	max-height: 32px;
+}
+
+/* Tooltips keep the line breaks of long texts (for example, shortcode usage). */
+.amw-settings .amw-tip {
+	white-space: pre-line;
+}
+
+/* ── Maintenance tab: tool cards, buttons and file picker ── */
+.amw-settings .amw-tools {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	grid-auto-rows: 1fr;
+	gap: 16px;
+	margin-top: 14px;
+}
+@media (max-width: 782px) {
+	.amw-settings .amw-tools {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
+.amw-settings .amw-tool,
+.amw-settings .amw-tool * {
+	box-sizing: border-box;
+}
+.amw-settings .amw-tool {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	padding: 16px 18px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+}
+.amw-settings .amw-tool h3 {
+	margin: 0;
+	font-size: 14px;
+}
+.amw-settings .amw-tool .description {
+	flex: 1 1 auto;
+	margin: 0 0 8px;
+}
+.amw-settings .amw-tool-actions {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+}
+.amw-settings .amw-tool-actions--stack {
+	flex-direction: column;
+	align-items: stretch;
+}
+.amw-settings .button.amw-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	min-height: 34px;
+	padding: 0 14px;
+	border-radius: 6px;
+	font-size: 13px;
+	line-height: 1;
+	vertical-align: middle;
+	cursor: pointer;
+}
+.amw-settings .button.amw-btn .dashicons {
+	display: inline-flex;
+	flex: 0 0 18px;
+	align-items: center;
+	justify-content: center;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	font-size: 18px;
+	line-height: 1;
+	vertical-align: middle;
+}
+.amw-settings .button.amw-btn .dashicons::before {
+	display: block;
+	width: 18px;
+	height: 18px;
+	line-height: 18px;
+}
+.amw-settings .amw-tool-actions:not(.amw-tool-actions--stack) .amw-btn {
+	align-self: flex-start;
+}
+.amw-settings .amw-btn--danger {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+.amw-settings .amw-btn--danger:hover,
+.amw-settings .amw-btn--danger:focus {
+	border-color: #8a2424;
+	background: #fcf0f1;
+	color: #8a2424;
+}
+/* File picker: the real input covers the whole box, so clicking or dropping a file works. */
+.amw-settings .amw-file {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 10px 12px;
+	border: 1px dashed #8c8f94;
+	border-radius: 6px;
+	background: #f6f7f7;
+	cursor: pointer;
+}
+.amw-settings .amw-file:hover,
+.amw-settings .amw-file:focus-within {
+	border-color: #2271b1;
+	background: #f0f6fc;
+}
+.amw-settings .amw-file:focus-within {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+.amw-settings .amw-file input[type="file"] {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	opacity: 0;
+	cursor: pointer;
+}
+.amw-settings .amw-file-btn {
+	flex: 0 0 auto;
+	pointer-events: none;
+}
+.amw-settings .amw-file-name {
+	min-width: 0;
+	overflow: hidden;
+	color: #646970;
+	font-size: 13px;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+.amw-settings .amw-file-name.amw-has-file {
+	color: #1d2327;
+	font-weight: 600;
+}
+
+/* ═══ Unified look for every control of the panel ═══ */
+.amw-settings [hidden] {
+	display: none !important;
+}
+
+/* Inputs and selects: same height, radius and padding everywhere. */
+.amw-settings select,
+.amw-settings input[type="text"],
+.amw-settings input[type="url"],
+.amw-settings input[type="number"],
+.amw-settings input[type="search"] {
+	box-sizing: border-box;
+	min-height: 36px;
+	margin: 0;
+	padding: 0 10px;
+	border-radius: 6px;
+	font-size: 13px;
+	line-height: 1.4;
+	vertical-align: middle;
+}
+.amw-settings select {
+	padding-right: 30px;
+}
+.amw-settings textarea {
+	box-sizing: border-box;
+	padding: 8px 10px;
+	border-radius: 6px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.amw-settings input.small-text {
+	width: 76px;
+}
+
+/* Buttons: one shape, with room for an icon. */
+.amw-settings .button:not(.wp-color-result),
+.amw-modal .button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 6px;
+	box-sizing: border-box;
+	min-height: 36px;
+	margin: 0;
+	padding: 0 14px;
+	border-radius: 6px;
+	font-size: 13px;
+	line-height: 1.2;
+	vertical-align: middle;
+}
+.amw-settings .button .dashicons {
+	flex: 0 0 18px;
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	font-size: 18px;
+	line-height: 18px;
+}
+.amw-settings .button .dashicons::before {
+	display: block;
+	width: 18px;
+	height: 18px;
+	line-height: 18px;
+}
+.amw-settings .button-link {
+	color: #b32d2e;
+}
+.amw-settings .button-link:hover,
+.amw-settings .button-link:focus {
+	color: #8a2424;
+}
+
+/* Color picker button, same height as the rest. */
+.amw-settings .wp-picker-container .wp-color-result.button {
+	min-height: 36px;
+	height: 36px;
+	margin: 0 6px 0 0;
+	border-radius: 6px;
+}
+.amw-settings .wp-picker-container .wp-color-result-text {
+	line-height: 34px;
+}
+.amw-settings .wp-picker-container input.wp-color-picker {
+	width: 88px;
+}
+
+/* Labelled field groups on a single line (revisions, trash). */
+.amw-settings .form-table tr.amw-row-fields {
+	grid-column: 1 / -1;
+}
+.amw-settings .amw-fields {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-start;
+	gap: 14px 36px;
+}
+.amw-settings .amw-field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+.amw-settings .amw-field-label {
+	display: flex;
+	align-items: center;
+	min-height: 22px;
+	gap: 4px;
+	font-size: 13px;
+	font-weight: 600;
+}
+.amw-settings .amw-field-control {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+.amw-settings .amw-unit {
+	color: #50575e;
+}
+.amw-settings .amw-fields + .description {
+	margin: 10px 0 0;
+}
+
+/* ═══ Spacing system (one rhythm for every tab) ═══
+   Heading -> 6px -> intro -> 12px -> card. Card padding is the same on all
+   four sides (8px + 7px of the first/last row). Sections are 24px apart. */
+.amw-settings .amw-tab-panel {
+	padding-bottom: 8px;
+}
+.amw-settings .amw-tab-panel > h2 {
+	margin: 24px 0 6px;
+	font-size: 15px;
+	line-height: 1.3;
+}
+.amw-settings .amw-tab-panel > h2:first-child {
+	margin-top: 0;
+}
+.amw-settings .amw-tab-panel > .amw-intro,
+.amw-settings .amw-tab-panel > p.description {
+	max-width: none;
+	margin: 0 0 12px;
+	font-size: 13px;
+	line-height: 1.5;
+}
+.amw-settings .amw-tab-panel > h2 + .form-table,
+.amw-settings .amw-tab-panel > h2 + .amw-tools {
+	margin-top: 10px;
+}
+.amw-settings .amw-content .form-table {
+	margin: 0;
+	padding: 8px 18px;
+}
+.amw-settings .form-table tr {
+	padding: 7px 0;
+}
+.amw-settings .form-table .amw-group-row {
+	padding: 16px 0 4px;
+}
+.amw-settings .form-table .amw-group-row:first-child {
+	padding-top: 7px;
+}
+.amw-settings .amw-tools {
+	margin-top: 0;
 }

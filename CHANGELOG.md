@@ -2,6 +2,47 @@
 All notable changes to AMW Toolbox are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/).
 
+## [1.5.0] - 2026-12-04
+A redesign of the settings page, a much more flexible `[amw_firma]` signature, and some options removed. Read **Before you update** first.
+
+### Before you update
+* `[amw_year]` and `[year]` no longer exist. Replace them with `[amw_firma]` (it prints the year too, and `desde="2020"` gives a range) or register the shortcode from your theme.
+* The options "Strip the ?ver query string", "Remove jQuery Migrate", the "Dashboard widgets" hide list and "Keep settings when the plugin is uninstalled" were removed. Sites that had them on go back to WordPress's default behavior.
+* Deleting the plugin now always removes its settings. Export your configuration first if you want to keep it.
+* `[amw_firma]` no longer ships the author's name, link or logo: set your own in Settings, Utilities. Sites that already saved a creator keep it.
+
+### Added
+* New settings page: vertical side tabs, a search box that filters the options of every tab (Escape clears it), a counter on each tab, cards for each group of options, and a save bar pinned to the bottom of the screen.
+* Every option's explanation now sits behind a "?" icon (hover, focus or tap). Warnings about risky options keep a highlighted icon, and overlap notes with Yoast, Shield or Wordfence appear behind a "!" icon next to it.
+* `[amw_firma]` signature styles: a "Signature style" dropdown (Hecho con ♥ por, Diseño web por, Desarrollado por, Creado por, plus your own written in "Custom signatures" as `name | text` with `{creator}` and `{heart}`). Choose another in one place with `tipo="web"`, or write the text inline with `texto="Desarrollado por {creator}"`.
+* `[amw_firma]` pill: a "Simple" style (just the name, no pill) and an icon chosen from the media library. Use `pastilla="simple"` to change the pill in one place. The `amw_firma_logo` filter still overrides the icon with an inline SVG that follows the text color.
+* `[amw_firma]` accepts `desde="2020"` to print a range of years (2020–2026).
+* The "Footer signature" help lists how to use the shortcode and its attributes.
+* Maintenance tab: export, import, reset and expired transients are four cards with icon buttons (reset in red) and a drop zone for the import file.
+
+### Changed
+* One look for every control: inputs, selects, buttons and color pickers share height, radius and spacing, and spacing follows one rhythm in all tabs. Post revisions and trash settings sit on a single line each, and the signature fields are ordered in two columns (the custom pill colors only show for the "Custom" pill style). The "Shortcodes" group is now "Signature".
+* The "Head & Security" tab is now two tabs: "Head" (X-Powered-By, head cleanup, RSS feeds) and "Security" (WordPress version, XML-RPC, file editor, user enumeration, Application Passwords, anonymous REST API and the security headers). Only the layout changed; saved settings are untouched.
+* Without a creator set, the signature prints only the copyright line. With a name but no link, the name is shown without a link.
+* Export and import no longer carry the signature icon: it is a media-library ID that only exists on its own site, so an import keeps the icon already chosen there.
+
+### Removed
+* The "Current year" option and its `[amw_year]` / `[year]` shortcodes (see above).
+* The "Keep settings when the plugin is uninstalled" option and the Plugin options section that held it.
+* The "Dashboard widgets" hide list (Admin Area). WordPress already lets each user hide dashboard widgets from Screen Options, and the stored list of widgets learned from the Dashboard is no longer collected.
+* The "Strip the ?ver query string" and "Remove jQuery Migrate" options (Performance). The first gave little security benefit and broke browser cache busting after updates; the second could silently break older themes and plugins.
+
+## [1.4.7] - 2026-12-04
+### Added
+* Wordfence overlap notes: when Wordfence is active, the three options it also covers (hiding the WordPress version, blocking user enumeration and disabling Application Passwords) show a note suggesting you manage them in Wordfence and leave them off here, and Wordfence appears in the detected-frameworks row. Nothing is removed, and when more than one detected plugin covers the same option (for example Shield and Wordfence), their notes are combined.
+
+### Removed
+* The "Duplicate content" option (the "Duplicate" row action for posts, pages and custom post types). Sites that had it enabled lose the row action on update; use a dedicated duplication plugin if you need it.
+
+## [1.4.6] - 2026-11-20
+### Added
+* Admin Area: optional "Hide the WordPress font library" option. It disables the core font manager end to end: the site editor font picker (`fontLibraryEnabled`), the Appearance -> Fonts admin page added in WordPress 7.0 (menu hidden and direct access redirected), and the `font-families`/`font-faces` REST endpoints used to upload fonts. Fonts already installed keep working. Off by default. Useful on Divi sites, where fonts uploaded through the core library do not appear in the builder anyway, so you manage fonts in Divi and avoid the confusion.
+
 ## [1.4.5] - 2026-11-15
 ### Added
 * Signature "Pill style" option (Utilities): choose a light pill (for dark footers), a dark pill (for light footers), or a custom pill with your own background and hover colors (native WordPress color picker).
@@ -129,6 +170,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 * Multisite uninstall support.
 * All features disabled by default to prevent unexpected changes to existing installations.
 
+[1.5.0]: https://github.com/alvaromarquezweb/amw-toolbox/releases/tag/v1.5.0
+[1.4.7]: https://github.com/alvaromarquezweb/amw-toolbox/releases/tag/v1.4.7
+[1.4.6]: https://github.com/alvaromarquezweb/amw-toolbox/releases/tag/v1.4.6
 [1.4.5]: https://github.com/alvaromarquezweb/amw-toolbox/releases/tag/v1.4.5
 [1.4.4]: https://github.com/alvaromarquezweb/amw-toolbox/releases/tag/v1.4.4
 [1.4.3]: https://github.com/alvaromarquezweb/amw-toolbox/releases/tag/v1.4.3

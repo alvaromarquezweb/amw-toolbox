@@ -41,24 +41,6 @@ msgstr "Foros de soporte"
 msgid "Send feedback"
 msgstr "Enviar comentarios"
 
-msgid "At a Glance"
-msgstr "De un vistazo"
-
-msgid "Activity"
-msgstr "Actividad"
-
-msgid "Recent Comments"
-msgstr "Comentarios recientes"
-
-msgid "Quick Draft"
-msgstr "Borrador rápido"
-
-msgid "WordPress News & Events"
-msgstr "Noticias y eventos de WordPress"
-
-msgid "Elementor Overview"
-msgstr "Resumen de Elementor"
-
 msgid "Divi"
 msgstr "Divi"
 
@@ -113,8 +95,11 @@ msgstr "Secciones de ajustes"
 msgid "Admin Area"
 msgstr "Administración"
 
-msgid "Head & Security"
-msgstr "Head y seguridad"
+msgid "Head"
+msgstr "Head"
+
+msgid "Security"
+msgstr "Seguridad"
 
 msgid "Performance"
 msgstr "Rendimiento"
@@ -133,12 +118,6 @@ msgstr "Barra de administración"
 
 msgid "Check the top bar items you want to hide. This list reflects the admin bar on this site."
 msgstr "Marca los elementos de la barra superior que quieras ocultar. Esta lista refleja la barra de administración de este sitio."
-
-msgid "Dashboard widgets"
-msgstr "Widgets del escritorio"
-
-msgid "Check the dashboard widgets you want to hide. The list is learned from your Dashboard, so visit it once if something is missing here."
-msgstr "Marca los widgets del escritorio que quieras ocultar. La lista se aprende de tu Escritorio, así que visítalo una vez si echas algo en falta aquí."
 
 msgid "Comments"
 msgstr "Comentarios"
@@ -392,15 +371,6 @@ msgstr "Desactivar el escalado automático de imágenes grandes"
 msgid "Stops WordPress from creating a downscaled \"-scaled\" copy of uploads above ~2560px."
 msgstr "Impide que WordPress cree una copia «-scaled» reducida de las subidas por encima de ~2560px."
 
-msgid "Version query string"
-msgstr "Parámetro de versión (?ver)"
-
-msgid "Strip the ?ver query string"
-msgstr "Quitar el parámetro ?ver"
-
-msgid "Removes ?ver from front-end and login CSS/JS (also hides the version hint there). Note: it also busts browser caches."
-msgstr "Quita ?ver del CSS/JS del front y del login (también oculta ahí la pista de la versión). Nota: además rompe la caché del navegador."
-
 msgid "Emojis"
 msgstr "Emojis"
 
@@ -412,18 +382,6 @@ msgstr "Quita el script y los estilos de emojis, el plugin de TinyMCE, los filtr
 
 msgid "Divi can also disable WordPress emojis (Theme Options -> Performance). On a Divi site, manage it there and leave this off so it is in one place."
 msgstr "Divi también puede desactivar los emojis de WordPress (Opciones del tema -> Rendimiento). En una web con Divi, gestiónalo ahí y deja esto apagado para tenerlo en un solo sitio."
-
-msgid "jQuery Migrate"
-msgstr "jQuery Migrate"
-
-msgid "Remove jQuery Migrate"
-msgstr "Quitar jQuery Migrate"
-
-msgid "Drops jquery-migrate from the front-end jQuery. WARNING: can break older themes or plugins that rely on deprecated jQuery, so test the front end."
-msgstr "Quita jquery-migrate del jQuery del front. AVISO: puede romper temas o plugins antiguos que dependan de jQuery obsoleto, así que prueba el front."
-
-msgid "Divi has a related, safer option in Theme Options -> Performance: defer jQuery and jQuery Migrate. On a Divi site, prefer Divi's and leave this off."
-msgstr "Divi tiene una opción relacionada y más segura en Opciones del tema -> Rendimiento: aplazar jQuery y jQuery Migrate. En una web con Divi, usa la de Divi y deja esto apagado."
 
 msgid "Remote block patterns"
 msgstr "Patrones de bloques remotos"
@@ -563,21 +521,6 @@ msgstr "Cargar los estilos de WooCommerce solo en las páginas de la tienda"
 msgid "Dequeues WooCommerce CSS everywhere except shop, cart, checkout and account. Leave off if you use Woo shortcodes or blocks on other pages."
 msgstr "Quita el CSS de WooCommerce en todas partes salvo tienda, carrito, pago y cuenta. Déjalo desactivado si usas shortcodes o bloques de Woo en otras páginas."
 
-msgid "Plugin options"
-msgstr "Opciones del plugin"
-
-msgid "Settings for AMW Toolbox itself."
-msgstr "Ajustes del propio AMW Toolbox."
-
-msgid "On uninstall"
-msgstr "Al desinstalar"
-
-msgid "Keep settings when the plugin is uninstalled"
-msgstr "Conservar los ajustes al desinstalar el plugin"
-
-msgid "By default, deleting the plugin removes its settings. Enable this to keep them for a future reinstall."
-msgstr "Por defecto, borrar el plugin elimina sus ajustes. Actívalo para conservarlos para una futura reinstalación."
-
 msgid "Import, export & reset"
 msgstr "Importar, exportar y restablecer"
 
@@ -653,45 +596,6 @@ msgstr "Extras opcionales que añaden una capacidad a WordPress o al escritorio,
 msgid "Maintenance"
 msgstr "Mantenimiento"
 
-msgid "Duplicate"
-msgstr "Duplicar"
-
-msgid "Duplicate content"
-msgstr "Duplicar contenido"
-
-msgid "Add a \"Duplicate\" link to posts, pages and custom post types"
-msgstr "Añadir un enlace «Duplicar» a entradas, páginas y tipos de contenido personalizados"
-
-msgid "Adds a Duplicate action to the posts, pages and custom post type lists. The copy is created as a draft, with the title, content, taxonomies and custom fields of the original. Content is slashed correctly before saving, so Divi and other page builder layouts are duplicated intact instead of being broken. Only users who can create items of that type see the link."
-msgstr "Añade una acción Duplicar en los listados de entradas, páginas y tipos de contenido personalizados. La copia se crea como borrador, con el título, el contenido, las taxonomías y los campos personalizados del original. El contenido se escapa correctamente antes de guardarlo, así que los diseños de Divi y otros maquetadores se duplican intactos en lugar de romperse. Solo ven el enlace los usuarios que pueden crear elementos de ese tipo."
-
-msgid "%s (copy)"
-msgstr "%s (copia)"
-
-msgid "No item ID was provided for duplication."
-msgstr "No se indicó el ID del elemento que duplicar."
-
-msgid "The link you followed has expired. Please try again."
-msgstr "El enlace que has seguido ha caducado. Inténtalo de nuevo."
-
-msgid "The item to duplicate could not be loaded."
-msgstr "No se pudo cargar el elemento que duplicar."
-
-msgid "You are not allowed to duplicate this item."
-msgstr "No tienes permiso para duplicar este elemento."
-
-msgid "The item could not be duplicated."
-msgstr "No se pudo duplicar el elemento."
-
-msgid "Current year"
-msgstr "Año actual"
-
-msgid "Enable a shortcode that prints the current year"
-msgstr "Activar un shortcode que muestra el año actual"
-
-msgid "Registers the [amw_year] shortcode, which prints the current year and updates on its own, ideal for a footer copyright. Add a start year for a range: [amw_year start=\"2020\"] shows 2020–2026. It also registers the shorter [year] shortcode when no other plugin already uses that name."
-msgstr "Registra el shortcode [amw_year], que muestra el año actual y se actualiza solo, ideal para el copyright del pie. Añade un año de inicio para un rango: [amw_year start=\"2020\"] muestra 2020–2026. También registra el shortcode más corto [year] cuando ningún otro plugin usa ya ese nombre."
-
 msgid "RSS feeds"
 msgstr "Feeds RSS"
 
@@ -710,20 +614,17 @@ msgstr "Firma del pie"
 msgid "Enable the [amw_firma] footer credit shortcode"
 msgstr "Activar el shortcode [amw_firma] de firma del pie"
 
-msgid "Registers [amw_firma], a footer credit with the dynamic year, the site or client name and a \"Hecho con ♥ por\" author line. Put [amw_firma] in a Text module in your footer. Set the creator name, link and heart color below."
-msgstr "Registra [amw_firma], una firma de pie con el año dinámico, el nombre del sitio o del cliente y una línea \"Hecho con ♥ por\". Pon [amw_firma] en un módulo de Texto del pie. Define debajo el nombre del creador, el enlace y el color del corazón."
+msgid "e.g. Your Name"
+msgstr "p. ej. Tu nombre"
 
 msgid "Signature creator"
 msgstr "Creador de la firma"
 
-msgid "Name shown after \"Hecho con ♥ por\" in the signature. Leave empty to use Álvaro Márquez."
-msgstr "Nombre que aparece tras \"Hecho con ♥ por\" en la firma. Déjalo vacío para usar Álvaro Márquez."
-
 msgid "Signature link"
 msgstr "Enlace de la firma"
 
-msgid "URL the creator name links to. Leave empty to use https://alvaromarquezweb.com."
-msgstr "URL a la que enlaza el nombre del creador. Déjalo vacío para usar https://alvaromarquezweb.com."
+msgid "URL the creator name links to. Leave empty to show the name without a link."
+msgstr "URL a la que enlaza el nombre del creador. Déjalo vacío para mostrar el nombre sin enlace."
 
 msgid "Heart color"
 msgstr "Color del corazón"
@@ -749,23 +650,14 @@ msgstr "La REST API está restringida a usuarios con sesión en este sitio."
 msgid "Pill style"
 msgstr "Estilo de la pastilla"
 
-msgid "Automatic (follows the footer color)"
-msgstr "Automático (según el color del footer)"
-
 msgid "Light pill (for dark footers)"
 msgstr "Pastilla clara (para footers oscuros)"
 
 msgid "Dark pill (for light footers)"
 msgstr "Pastilla oscura (para footers claros)"
 
-msgid "Background of the name pill. Choose a light or dark pill by hand if the automatic one does not fit your footer."
-msgstr "Fondo de la pastilla del nombre. Elige a mano una pastilla clara u oscura si la automática no encaja con tu footer."
-
 msgid "Custom (choose the colors)"
 msgstr "Personalizada (elige los colores)"
-
-msgid "Background of the name pill: light, dark, or custom with your own colors."
-msgstr "Fondo de la pastilla del nombre: clara, oscura o personalizada con tus propios colores."
 
 msgid "Pill background color"
 msgstr "Color de fondo de la pastilla"
@@ -778,3 +670,99 @@ msgstr "Color al pasar el ratón"
 
 msgid "Pill background when the pointer is over it. Only applies to the Custom style."
 msgstr "Fondo de la pastilla al pasar el ratón por encima. Solo se aplica al estilo Personalizada."
+
+msgid "Font library"
+msgstr "Biblioteca de fuentes"
+
+msgid "Hide the WordPress font library"
+msgstr "Ocultar la biblioteca de fuentes de WordPress"
+
+msgid "Disables the core font manager (the site editor, the Appearance -> Fonts page added in WordPress 7.0, and its REST endpoints). Fonts already installed keep working. Useful on Divi sites, where fonts uploaded here do not appear in the builder anyway; manage fonts in Divi instead."
+msgstr "Desactiva el gestor de fuentes del núcleo (el editor de sitio, la página Apariencia -> Fuentes que añade WordPress 7.0 y sus endpoints REST). Las fuentes ya instaladas siguen funcionando. Útil en webs con Divi, donde las fuentes subidas aquí no aparecen en el constructor; gestiónalas en Divi."
+
+msgid "Wordfence can also do this (in its options). If you use Wordfence, manage it there and leave this off so it stays in one place."
+msgstr "Wordfence también puede hacer esto (en sus opciones). Si usas Wordfence, gestiónalo allí y deja esto desactivado para tenerlo en un solo sitio."
+
+msgid "Search options, for example xml"
+msgstr "Buscar opciones, por ejemplo xml"
+
+msgid "Search options"
+msgstr "Buscar opciones"
+
+msgid "No options match your search."
+msgstr "Ninguna opción coincide con la búsqueda."
+
+msgid "Information exposure and access"
+msgstr "Exposición de información y acceso"
+
+msgid "XML-RPC and file editing"
+msgstr "XML-RPC y edición de archivos"
+
+msgid "HTTP security headers"
+msgstr "Cabeceras HTTP de seguridad"
+
+msgid "Front end"
+msgstr "Front"
+
+msgid "Background and media"
+msgstr "Segundo plano y medios"
+
+msgid "More information"
+msgstr "Más información"
+
+msgid "Important information"
+msgstr "Información importante"
+
+msgid "Overlaps with another plugin"
+msgstr "Coincide con otro plugin"
+
+msgid "Name shown in the creator pill of the signature. Leave empty to hide the credit line."
+msgstr "Nombre que aparece en la pastilla del creador de la firma. Déjalo vacío para ocultar la línea de crédito."
+
+msgid "Signature icon"
+msgstr "Icono de la firma"
+
+msgid "Optional image shown inside the creator pill, before the name. Choose it from the media library (a transparent PNG or an SVG works best). Leave it empty for no icon."
+msgstr "Imagen opcional que se muestra dentro de la pastilla del creador, antes del nombre. Elígela de la biblioteca de medios (un PNG transparente o un SVG funcionan mejor). Déjala vacía para no usar icono."
+
+msgid "Choose image"
+msgstr "Elegir imagen"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Choose the signature icon"
+msgstr "Elige el icono de la firma"
+
+msgid "Use this icon"
+msgstr "Usar este icono"
+
+msgid "Signature style"
+msgstr "Estilo de la firma"
+
+msgid "The text of the credit line that [amw_firma] prints by default. You can use another one in a single place with [amw_firma tipo=\"web\"] (the name is the one shown in brackets), or add your own below."
+msgstr "El texto de la línea de crédito que imprime [amw_firma] por defecto. Puedes usar otro en un sitio concreto con [amw_firma tipo=\"web\"] (el nombre es el que aparece entre corchetes), o añadir los tuyos debajo."
+
+msgid "Custom signatures"
+msgstr "Firmas propias"
+
+msgid "Optional. One signature per line, written as: name | text. Use {creator} for the creator pill and {heart} for the heart (optional). They then appear in the style list above and can be used with [amw_firma tipo=\"name\"]. You can also write the text directly with [amw_firma texto=\"Desarrollado por {creator}\"]."
+msgstr "Opcional. Una firma por línea, escrita así: nombre | texto. Usa {creator} para la pastilla del creador y {heart} para el corazón (opcional). Después aparecen en la lista de estilos de arriba y se pueden usar con [amw_firma tipo=\"nombre\"]. También puedes escribir el texto directamente con [amw_firma texto=\"Desarrollado por {creator}\"]."
+
+msgid "Simple shows only the name, with no pill. Otherwise the name sits in a pill whose background is light, dark, or custom with your own colors. You can also choose it in one place with [amw_firma pastilla=\"simple\"]."
+msgstr "Simple muestra solo el nombre, sin pastilla. En otro caso el nombre va en una pastilla con fondo claro, oscuro o personalizado con tus colores. También puedes elegirlo en un sitio concreto con [amw_firma pastilla=\"simple\"]."
+
+msgid "Simple (no pill, just the name)"
+msgstr "Simple (sin pastilla, solo el nombre)"
+
+msgid "Choose file"
+msgstr "Elegir archivo"
+
+msgid "No file selected"
+msgstr "Ningún archivo seleccionado"
+
+msgid "Signature"
+msgstr "Firma"
+
+msgid "Registers [amw_firma], a footer credit with the year (it updates on its own), the site or client name and a credit line such as \"Hecho con ♥ por\" with the creator. Put it in a Text module in your footer. Choose its style and set the creator, the link and the heart color below.\n\nUsage:\n[amw_firma]\n[amw_firma cliente=\"Client name\" desde=\"2020\" align=\"center\"]\n[amw_firma tipo=\"web\"]\n[amw_firma pastilla=\"simple\"]\n[amw_firma texto=\"Desarrollado por {creator}\"]\n\nAttributes: cliente (default: the site name), desde (start year, prints 2020–2026), align (left, center or right), tipo (signature style), pastilla (simple, clara, oscura or personalizada), texto (your own text, with {creator} and {heart}), color_corazon (heart color, hex)."
+msgstr "Registra [amw_firma], una firma de pie con el año (se actualiza solo), el nombre del sitio o del cliente y una línea de crédito como \"Hecho con ♥ por\" con el creador. Ponlo en un módulo de Texto del pie. Elige debajo su estilo y define el creador, el enlace y el color del corazón.\n\nUso:\n[amw_firma]\n[amw_firma cliente=\"Nombre del cliente\" desde=\"2020\" align=\"center\"]\n[amw_firma tipo=\"web\"]\n[amw_firma pastilla=\"simple\"]\n[amw_firma texto=\"Desarrollado por {creator}\"]\n\nAtributos: cliente (por defecto, el nombre del sitio), desde (año de inicio, imprime 2020–2026), align (left, center o right), tipo (estilo de la firma), pastilla (simple, clara, oscura o personalizada), texto (tu propio texto, con {creator} y {heart}), color_corazon (color del corazón, hex)."

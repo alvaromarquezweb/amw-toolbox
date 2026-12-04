@@ -14,11 +14,11 @@ Customize and simplify the WordPress administration area:
 
 * Hide selected admin menu items (the list is detected from the real menu, and items the current user cannot access are left out)
 * Hide selected admin bar elements (detected from the live admin bar)
-* Hide dashboard widgets (the list is learned from your own Dashboard, so widgets added by other plugins appear too)
 * Hide admin notices from users who cannot manage options
 * Hide the admin bar on the front end for non-administrators
 * Hide the WordPress welcome panel
 * Disable the block-based widgets editor
+* Hide the WordPress font library (disables the core font manager: the site editor picker, the Appearance -> Fonts page added in WordPress 7.0, and its REST endpoints; fonts already installed keep working). Handy on Divi sites, where fonts uploaded here do not show in the builder
 * Hide the default theme recommendation from Site Health
 * Disable the periodic "Is this admin email still correct?" verification screen
 
@@ -26,9 +26,7 @@ Customize and simplify the WordPress administration area:
 
 Optional extras that add a capability to WordPress or the admin, instead of hiding, cleaning or hardening something:
 
-* Add a "Duplicate" link to posts, pages and custom post types, creating a draft copy with the original title, content, taxonomies and custom fields (handles slashing correctly so Divi and other page builder layouts are duplicated intact)
-* Provide a `[amw_year]` shortcode that prints the current year (and updates on its own) for a self-maintaining footer copyright; `[amw_year start="2020"]` prints a range like `2020–2026`, and a `[year]` alias is registered when no other plugin uses it
-* Provide a `[amw_firma]` shortcode that prints a centralized footer credit (copyright with the dynamic year plus a "Hecho con ♥ por" author line). Attributes: `cliente` (defaults to the site name), `align` (`right`/`left`/`center`, applied with an `amw-firma--*` modifier class) and `color_corazon` (applied through the `--amw-firma-heart` CSS variable). The creator name, link, heart color and pill style (light, dark, or custom with your own background and hover colors) can be set from the Utilities tab (enable "Footer signature" first), and the `amw_firma_args` filter still overrides everything from code. The logo can be replaced with the `amw_firma_logo` filter (its default is the author's logo; return an empty string to hide it), so anyone using the plugin can put their own. Its small stylesheet loads only on pages that use the shortcode.
+* Provide a `[amw_firma]` shortcode that prints a centralized footer credit (copyright with the dynamic year plus a "Hecho con ♥ por" author line). Attributes: `cliente` (defaults to the site name), `desde` (start year: `desde="2020"` prints 2020–2026), `align` (`right`/`left`/`center`, applied with an `amw-firma--*` modifier class), `color_corazon` (applied through the `--amw-firma-heart` CSS variable), `tipo` (picks a signature style: `corazon` "Hecho con ♥ por", `web` "Diseño web por", `desarrollo` "Desarrollado por", `creado` "Creado por", or your own, written in the Utilities tab one per line as `name | text` with `{creator}` and `{heart}` placeholders; the default style is chosen from a dropdown in the same tab) and `pastilla` (`simple` for just the name, or `clara`/`oscura`/`personalizada`; defaults to the panel setting) and `texto` (a one-off text with the same placeholders, e.g. `[amw_firma texto="Desarrollado por {creator}"]`). The creator name, link, heart color and pill style (light, dark, or custom with your own background and hover colors) can be set from the Utilities tab (enable "Footer signature" first), and the `amw_firma_args` filter still overrides everything from code. Creator name and link start empty (without a creator the credit line is not printed), and there is no default icon: choose an image from the media library in the Utilities tab, or use the `amw_firma_logo` filter for an inline SVG that follows the text color. Its small stylesheet loads only on pages that use the shortcode.
 * Replace the admin footer text ("Thank you for creating with WordPress") with your own
 * Block the dashboard for logged-in users without editing permission (subscribers and custom roles such as a bookings manager), redirecting them out of `/wp-admin`; administrators and editors are unaffected, and the redirect target can be changed per role with the `amw_toolbox_dashboard_redirect` filter (see the note below)
 
@@ -74,9 +72,7 @@ Reduce unnecessary WordPress resources and behavior:
 * Disable automatic scaling of very large images
 * Prevent selected intermediate image sizes from being generated
 * Disable WordPress emojis
-* Remove jQuery Migrate from the front end
 * Disable remote block patterns (stops WordPress fetching patterns from the wp.org directory)
-* Remove `?ver=` query strings from CSS and JavaScript URLs (left alone while a front-end page builder is editing, so the builder keeps working)
 
 ### Divi
 
@@ -104,15 +100,16 @@ When WooCommerce is active, AMW Toolbox provides additional options:
 * Import a configuration from a JSON file (validated against the known options before saving)
 * Reset all settings to their defaults
 * Delete expired transients left in the options table
-* Keep settings on uninstall (so a future reinstall starts from your configuration)
 
 ### Overlap notes
 
-When an option is also handled natively by a detected page builder (for example disabling emojis or managing jQuery Migrate in Divi), AMW Toolbox shows a short note recommending where to manage it, so the same thing is not toggled in two places.
+When an option is also handled natively by a detected page builder (for example disabling emojis in Divi), AMW Toolbox shows a short note recommending where to manage it, so the same thing is not toggled in two places.
 
 The same applies to Yoast SEO: when Yoast is active, the options it also covers under SEO -> Advanced -> Crawl optimization (hiding the WordPress version, removing X-Powered-By, head cleanup, disabling RSS feeds and disabling emojis) show a note suggesting you keep them in Yoast and leave them off here. The options are not removed, so sites without Yoast keep them as usual.
 
 Similarly, when Shield Security (wp-simple-firewall) is active, the options it also covers (both XML-RPC options, user enumeration, the file editor, Application Passwords, and the X-Content-Type-Options, X-Frame-Options and Referrer-Policy headers) show a note suggesting you manage them in Shield, and Shield appears in the detected-frameworks row.
+
+The same happens with Wordfence, which overlaps on fewer options: hiding the WordPress version, blocking user enumeration and disabling Application Passwords. When Wordfence is active those three show a note, and Wordfence appears in the detected-frameworks row. A note can name more than one plugin when several that cover the same option are active at once.
 
 ## Philosophy
 
@@ -162,7 +159,7 @@ After activation, the plugin adds its configuration panel under:
 
 **Settings → AMW Toolbox**
 
-Options are organized into tabs so individual features can be enabled or disabled independently. The panel and all of its actions are restricted to administrators.
+Options are organized into tabs (with a search box, a counter per tab and a "?" help icon next to each option) so individual features can be enabled or disabled independently. The panel and all of its actions are restricted to administrators.
 
 The plugin stores its configuration in the WordPress option:
 
@@ -181,10 +178,6 @@ Disabling the Heartbeat API also disables functionality such as:
 * Autosave
 * Post locking
 * Other features that depend on Heartbeat requests
-
-### jQuery Migrate
-
-Removing jQuery Migrate can break older themes or plugins that rely on deprecated jQuery functionality.
 
 ### Block editor CSS
 
@@ -218,7 +211,7 @@ Blocking the dashboard redirects every logged-in user who cannot edit content aw
 
 AMW Toolbox includes an uninstall routine.
 
-When the plugin is permanently deleted from WordPress, its stored configuration is removed from the database, unless "Keep settings on uninstall" is enabled.
+When the plugin is permanently deleted from WordPress, its stored configuration is removed from the database.
 
 On multisite installations, the uninstall routine removes the plugin options from all sites in the network.
 

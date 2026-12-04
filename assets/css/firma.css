@@ -94,3 +94,19 @@
 	display: block;
 	flex: none;
 }
+
+/* Firma simple: solo el nombre, sin pastilla. */
+.amw-firma__link {
+	display: inline-flex;
+	align-items: center;
+	gap: .4em;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+a.amw-firma__link:hover,
+a.amw-firma__link:focus {
+	text-decoration-thickness: 2px;
+}

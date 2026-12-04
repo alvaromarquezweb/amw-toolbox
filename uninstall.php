@@ -2,9 +2,7 @@
 /**
  * Uninstall AMW Toolbox.
  *
- * Deletes the plugin option so no residue is left in the database, UNLESS the
- * "keep settings on uninstall" option is enabled, in which case the settings are
- * preserved for a future reinstall.
+ * Deletes the plugin options so no residue is left in the database.
  */
 
 if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
@@ -12,15 +10,9 @@ if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
 }
 
 /**
- * Delete the option on one site, honouring the keep-on-uninstall preference.
+ * Delete the options on one site.
  */
 function amw_toolbox_uninstall_site() {
-	$options = get_option( 'amw_toolbox_options' );
-
-	if ( is_array( $options ) && ! empty( $options['keep_on_uninstall'] ) ) {
-		return; // The user chose to keep their settings.
-	}
-
 	delete_option( 'amw_toolbox_options' );
 	delete_option( 'amw_toolbox_dashboard_seen' );
 }

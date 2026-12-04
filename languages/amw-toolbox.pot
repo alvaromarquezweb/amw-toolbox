@@ -39,24 +39,6 @@ msgstr ""
 msgid "Send feedback"
 msgstr ""
 
-msgid "At a Glance"
-msgstr ""
-
-msgid "Activity"
-msgstr ""
-
-msgid "Recent Comments"
-msgstr ""
-
-msgid "Quick Draft"
-msgstr ""
-
-msgid "WordPress News & Events"
-msgstr ""
-
-msgid "Elementor Overview"
-msgstr ""
-
 msgid "Divi"
 msgstr ""
 
@@ -111,7 +93,10 @@ msgstr ""
 msgid "Admin Area"
 msgstr ""
 
-msgid "Head & Security"
+msgid "Head"
+msgstr ""
+
+msgid "Security"
 msgstr ""
 
 msgid "Performance"
@@ -130,12 +115,6 @@ msgid "Admin bar"
 msgstr ""
 
 msgid "Check the top bar items you want to hide. This list reflects the admin bar on this site."
-msgstr ""
-
-msgid "Dashboard widgets"
-msgstr ""
-
-msgid "Check the dashboard widgets you want to hide. The list is learned from your Dashboard, so visit it once if something is missing here."
 msgstr ""
 
 msgid "Comments"
@@ -390,15 +369,6 @@ msgstr ""
 msgid "Stops WordPress from creating a downscaled \"-scaled\" copy of uploads above ~2560px."
 msgstr ""
 
-msgid "Version query string"
-msgstr ""
-
-msgid "Strip the ?ver query string"
-msgstr ""
-
-msgid "Removes ?ver from front-end and login CSS/JS (also hides the version hint there). Note: it also busts browser caches."
-msgstr ""
-
 msgid "Emojis"
 msgstr ""
 
@@ -409,18 +379,6 @@ msgid "Removes the emoji script, styles, TinyMCE plugin, feed/email filters and 
 msgstr ""
 
 msgid "Divi can also disable WordPress emojis (Theme Options -> Performance). On a Divi site, manage it there and leave this off so it is in one place."
-msgstr ""
-
-msgid "jQuery Migrate"
-msgstr ""
-
-msgid "Remove jQuery Migrate"
-msgstr ""
-
-msgid "Drops jquery-migrate from the front-end jQuery. WARNING: can break older themes or plugins that rely on deprecated jQuery, so test the front end."
-msgstr ""
-
-msgid "Divi has a related, safer option in Theme Options -> Performance: defer jQuery and jQuery Migrate. On a Divi site, prefer Divi's and leave this off."
 msgstr ""
 
 msgid "Remote block patterns"
@@ -561,21 +519,6 @@ msgstr ""
 msgid "Dequeues WooCommerce CSS everywhere except shop, cart, checkout and account. Leave off if you use Woo shortcodes or blocks on other pages."
 msgstr ""
 
-msgid "Plugin options"
-msgstr ""
-
-msgid "Settings for AMW Toolbox itself."
-msgstr ""
-
-msgid "On uninstall"
-msgstr ""
-
-msgid "Keep settings when the plugin is uninstalled"
-msgstr ""
-
-msgid "By default, deleting the plugin removes its settings. Enable this to keep them for a future reinstall."
-msgstr ""
-
 msgid "Import, export & reset"
 msgstr ""
 
@@ -651,45 +594,6 @@ msgstr ""
 msgid "Maintenance"
 msgstr ""
 
-msgid "Duplicate"
-msgstr ""
-
-msgid "Duplicate content"
-msgstr ""
-
-msgid "Add a \"Duplicate\" link to posts, pages and custom post types"
-msgstr ""
-
-msgid "Adds a Duplicate action to the posts, pages and custom post type lists. The copy is created as a draft, with the title, content, taxonomies and custom fields of the original. Content is slashed correctly before saving, so Divi and other page builder layouts are duplicated intact instead of being broken. Only users who can create items of that type see the link."
-msgstr ""
-
-msgid "%s (copy)"
-msgstr ""
-
-msgid "No item ID was provided for duplication."
-msgstr ""
-
-msgid "The link you followed has expired. Please try again."
-msgstr ""
-
-msgid "The item to duplicate could not be loaded."
-msgstr ""
-
-msgid "You are not allowed to duplicate this item."
-msgstr ""
-
-msgid "The item could not be duplicated."
-msgstr ""
-
-msgid "Current year"
-msgstr ""
-
-msgid "Enable a shortcode that prints the current year"
-msgstr ""
-
-msgid "Registers the [amw_year] shortcode, which prints the current year and updates on its own, ideal for a footer copyright. Add a start year for a range: [amw_year start=\"2020\"] shows 2020–2026. It also registers the shorter [year] shortcode when no other plugin already uses that name."
-msgstr ""
-
 msgid "RSS feeds"
 msgstr ""
 
@@ -708,19 +612,16 @@ msgstr ""
 msgid "Enable the [amw_firma] footer credit shortcode"
 msgstr ""
 
-msgid "Registers [amw_firma], a footer credit with the dynamic year, the site or client name and a \"Hecho con ♥ por\" author line. Put [amw_firma] in a Text module in your footer. Set the creator name, link and heart color below."
+msgid "e.g. Your Name"
 msgstr ""
 
 msgid "Signature creator"
 msgstr ""
 
-msgid "Name shown after \"Hecho con ♥ por\" in the signature. Leave empty to use Álvaro Márquez."
-msgstr ""
-
 msgid "Signature link"
 msgstr ""
 
-msgid "URL the creator name links to. Leave empty to use https://alvaromarquezweb.com."
+msgid "URL the creator name links to. Leave empty to show the name without a link."
 msgstr ""
 
 msgid "Heart color"
@@ -747,22 +648,13 @@ msgstr ""
 msgid "Pill style"
 msgstr ""
 
-msgid "Automatic (follows the footer color)"
-msgstr ""
-
 msgid "Light pill (for dark footers)"
 msgstr ""
 
 msgid "Dark pill (for light footers)"
 msgstr ""
 
-msgid "Background of the name pill. Choose a light or dark pill by hand if the automatic one does not fit your footer."
-msgstr ""
-
 msgid "Custom (choose the colors)"
-msgstr ""
-
-msgid "Background of the name pill: light, dark, or custom with your own colors."
 msgstr ""
 
 msgid "Pill background color"
@@ -775,4 +667,100 @@ msgid "Pill hover color"
 msgstr ""
 
 msgid "Pill background when the pointer is over it. Only applies to the Custom style."
+msgstr ""
+
+msgid "Font library"
+msgstr ""
+
+msgid "Hide the WordPress font library"
+msgstr ""
+
+msgid "Disables the core font manager (the site editor, the Appearance -> Fonts page added in WordPress 7.0, and its REST endpoints). Fonts already installed keep working. Useful on Divi sites, where fonts uploaded here do not appear in the builder anyway; manage fonts in Divi instead."
+msgstr ""
+
+msgid "Wordfence can also do this (in its options). If you use Wordfence, manage it there and leave this off so it stays in one place."
+msgstr ""
+
+msgid "Search options, for example xml"
+msgstr ""
+
+msgid "Search options"
+msgstr ""
+
+msgid "No options match your search."
+msgstr ""
+
+msgid "Information exposure and access"
+msgstr ""
+
+msgid "XML-RPC and file editing"
+msgstr ""
+
+msgid "HTTP security headers"
+msgstr ""
+
+msgid "Front end"
+msgstr ""
+
+msgid "Background and media"
+msgstr ""
+
+msgid "More information"
+msgstr ""
+
+msgid "Important information"
+msgstr ""
+
+msgid "Overlaps with another plugin"
+msgstr ""
+
+msgid "Name shown in the creator pill of the signature. Leave empty to hide the credit line."
+msgstr ""
+
+msgid "Signature icon"
+msgstr ""
+
+msgid "Optional image shown inside the creator pill, before the name. Choose it from the media library (a transparent PNG or an SVG works best). Leave it empty for no icon."
+msgstr ""
+
+msgid "Choose image"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Choose the signature icon"
+msgstr ""
+
+msgid "Use this icon"
+msgstr ""
+
+msgid "Signature style"
+msgstr ""
+
+msgid "The text of the credit line that [amw_firma] prints by default. You can use another one in a single place with [amw_firma tipo=\"web\"] (the name is the one shown in brackets), or add your own below."
+msgstr ""
+
+msgid "Custom signatures"
+msgstr ""
+
+msgid "Optional. One signature per line, written as: name | text. Use {creator} for the creator pill and {heart} for the heart (optional). They then appear in the style list above and can be used with [amw_firma tipo=\"name\"]. You can also write the text directly with [amw_firma texto=\"Desarrollado por {creator}\"]."
+msgstr ""
+
+msgid "Simple shows only the name, with no pill. Otherwise the name sits in a pill whose background is light, dark, or custom with your own colors. You can also choose it in one place with [amw_firma pastilla=\"simple\"]."
+msgstr ""
+
+msgid "Simple (no pill, just the name)"
+msgstr ""
+
+msgid "Choose file"
+msgstr ""
+
+msgid "No file selected"
+msgstr ""
+
+msgid "Signature"
+msgstr ""
+
+msgid "Registers [amw_firma], a footer credit with the year (it updates on its own), the site or client name and a credit line such as \"Hecho con ♥ por\" with the creator. Put it in a Text module in your footer. Choose its style and set the creator, the link and the heart color below.\n\nUsage:\n[amw_firma]\n[amw_firma cliente=\"Client name\" desde=\"2020\" align=\"center\"]\n[amw_firma tipo=\"web\"]\n[amw_firma pastilla=\"simple\"]\n[amw_firma texto=\"Desarrollado por {creator}\"]\n\nAttributes: cliente (default: the site name), desde (start year, prints 2020–2026), align (left, center or right), tipo (signature style), pastilla (simple, clara, oscura or personalizada), texto (your own text, with {creator} and {heart}), color_corazon (heart color, hex)."
 msgstr ""

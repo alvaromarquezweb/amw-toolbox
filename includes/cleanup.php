@@ -26,14 +26,6 @@ if ( ! empty( $amw_toolbox_o['hidden_adminbar'] ) ) {
 	add_action( 'wp_before_admin_bar_render', 'amw_toolbox_hide_admin_bar' );
 }
 
-// Learn which dashboard widgets exist (they are only registered on the Dashboard,
-// never on the settings screen), before any hiding runs, and store them.
-add_action( 'wp_dashboard_setup', 'amw_toolbox_snapshot_dashboard_widgets', 9998 );
-
-if ( ! empty( $amw_toolbox_o['hidden_dashboard'] ) ) {
-	add_action( 'wp_dashboard_setup', 'amw_toolbox_hide_dashboard_widgets', 9999 );
-}
-
 if ( $amw_toolbox_o['hide_notices_for_clients'] ) {
 	add_action( 'admin_head', 'amw_toolbox_hide_admin_notices', 1 );
 }
@@ -51,6 +43,50 @@ if ( $amw_toolbox_o['disable_block_widgets'] ) {
 	add_filter( 'gutenberg_use_widgets_block_editor', '__return_false' );
 }
 
+// Desactivar la biblioteca de fuentes del core. En webs gestionadas con Divi (u
+// otro gestor de fuentes propio) es redundante y confunde: lo que se sube ahi no
+// aparece en el constructor. Se bloquea por completo: el editor de sitio, la
+// pagina de administracion que WordPress 7.0 anade (Apariencia -> Fuentes) y los
+// endpoints REST por donde se suben las fuentes. Las fuentes ya instaladas
+// siguen funcionando.
+if ( $amw_toolbox_o['disable_font_library'] ) {
+	add_filter( 'block_editor_settings_all', 'amw_toolbox_disable_font_library_setting' );
+	add_action( 'admin_menu', 'amw_toolbox_remove_font_library_menu', 999 );
+	add_action( 'admin_init', 'amw_toolbox_block_font_library_page' );
+	add_filter( 'rest_endpoints', 'amw_toolbox_block_font_library_rest' );
+}
+
+// Oculta la biblioteca de fuentes en el editor de sitio y en el editor de bloques.
+function amw_toolbox_disable_font_library_setting( $settings ) {
+	$settings['fontLibraryEnabled'] = false;
+	return $settings;
+}
+
+// Quita el enlace Apariencia -> Fuentes (WordPress 7.0+).
+function amw_toolbox_remove_font_library_menu() {
+	remove_submenu_page( 'themes.php', 'font-library.php' );
+}
+
+// Bloquea el acceso directo a la pagina de fuentes por URL.
+function amw_toolbox_block_font_library_page() {
+	if ( isset( $GLOBALS['pagenow'] ) && 'font-library.php' === $GLOBALS['pagenow'] ) {
+		wp_safe_redirect( admin_url() );
+		exit;
+	}
+}
+
+// Elimina los endpoints REST de gestion de fuentes (font-families y sus
+// font-faces anidadas), que es por donde se suben de verdad. Es la parte que lo
+// bloquea del todo, no solo lo oculta.
+function amw_toolbox_block_font_library_rest( $endpoints ) {
+	foreach ( array_keys( $endpoints ) as $route ) {
+		if ( false !== strpos( $route, '/wp/v2/font-families' ) || false !== strpos( $route, '/wp/v2/font-faces' ) ) {
+			unset( $endpoints[ $route ] );
+		}
+	}
+	return $endpoints;
+}
+
 if ( $amw_toolbox_o['hide_default_theme_notice'] ) {
 	add_filter( 'site_status_tests', 'amw_toolbox_hide_default_theme_notice' );
 }
@@ -65,54 +101,6 @@ function amw_toolbox_hide_admin_bar() {
 	global $wp_admin_bar;
 	foreach ( amw_toolbox_get_options()['hidden_adminbar'] as $node ) {
 		$wp_admin_bar->remove_node( $node );
-	}
-}
-
-function amw_toolbox_hide_dashboard_widgets() {
-	$contexts = array( 'normal', 'side', 'column3', 'column4', 'advanced' );
-	foreach ( amw_toolbox_get_options()['hidden_dashboard'] as $id ) {
-		foreach ( $contexts as $context ) {
-			remove_meta_box( $id, 'dashboard', $context );
-		}
-	}
-}
-
-/**
- * Capture every dashboard widget registered on this site (before any hiding) and
- * store it, so the settings panel can list the real widgets, including those from
- * other plugins. Runs on each admin Dashboard visit; writes only when it changes.
- */
-function amw_toolbox_snapshot_dashboard_widgets() {
-	if ( ! current_user_can( 'manage_options' ) ) {
-		return;
-	}
-
-	global $wp_meta_boxes;
-	if ( empty( $wp_meta_boxes['dashboard'] ) || ! is_array( $wp_meta_boxes['dashboard'] ) ) {
-		return;
-	}
-
-	$seen = array();
-	foreach ( $wp_meta_boxes['dashboard'] as $priorities ) {
-		if ( ! is_array( $priorities ) ) {
-			continue;
-		}
-		foreach ( $priorities as $boxes ) {
-			if ( ! is_array( $boxes ) ) {
-				continue;
-			}
-			foreach ( $boxes as $id => $box ) {
-				if ( empty( $id ) || empty( $box ) ) {
-					continue;
-				}
-				$title        = isset( $box['title'] ) ? trim( wp_strip_all_tags( $box['title'] ) ) : '';
-				$seen[ $id ] = ( '' !== $title ) ? $title : $id;
-			}
-		}
-	}
-
-	if ( ! empty( $seen ) && get_option( 'amw_toolbox_dashboard_seen' ) !== $seen ) {
-		update_option( 'amw_toolbox_dashboard_seen', $seen, false );
 	}
 }
 
@@ -545,11 +533,6 @@ if ( $amw_toolbox_o['disable_emojis'] ) {
 	add_action( 'init', 'amw_toolbox_disable_emojis' );
 }
 
-// Remove jQuery Migrate from the front-end jQuery bundle.
-if ( $amw_toolbox_o['remove_jquery_migrate'] ) {
-	add_action( 'wp_default_scripts', 'amw_toolbox_remove_jquery_migrate' );
-}
-
 function amw_toolbox_disable_emojis() {
 	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
 	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
@@ -576,61 +559,6 @@ function amw_toolbox_disable_emojis_dns_prefetch( $urls, $relation_type ) {
 		}
 	}
 	return $urls;
-}
-
-function amw_toolbox_remove_jquery_migrate( $scripts ) {
-	if ( is_admin() ) {
-		return;
-	}
-	if ( isset( $scripts->registered['jquery'] ) ) {
-		$jquery = $scripts->registered['jquery'];
-		if ( ! empty( $jquery->deps ) ) {
-			$jquery->deps = array_diff( $jquery->deps, array( 'jquery-migrate' ) );
-		}
-	}
-}
-
-// Strip the version query string (?ver=) from front-end scripts and styles.
-if ( $amw_toolbox_o['strip_version_query'] ) {
-	add_action( 'init', 'amw_toolbox_register_version_filters' );
-}
-
-function amw_toolbox_register_version_filters() {
-	// Skip in wp-admin, and while a front-end page builder is editing or
-	// previewing: those load versioned assets the builder relies on, and
-	// stripping the version breaks the builder (e.g. Divi's Visual Builder).
-	if ( is_admin() || amw_toolbox_is_builder_context() ) {
-		return;
-	}
-	add_filter( 'script_loader_src', 'amw_toolbox_strip_version_query', 15 );
-	add_filter( 'style_loader_src',  'amw_toolbox_strip_version_query', 15 );
-}
-
-/**
- * Is a front-end page builder currently editing or previewing? When it is, the
- * version query must be left alone so the builder keeps working.
- */
-function amw_toolbox_is_builder_context() {
-	// Divi Visual Builder.
-	if ( isset( $_GET['et_fb'] ) ) {
-		return true;
-	}
-	if ( function_exists( 'et_core_is_fb_enabled' ) && et_core_is_fb_enabled() ) {
-		return true;
-	}
-	// Elementor editor / preview.
-	if ( isset( $_GET['elementor-preview'] ) || ( isset( $_GET['action'] ) && 'elementor' === $_GET['action'] ) ) {
-		return true;
-	}
-	// WPBakery front-end editor.
-	if ( isset( $_GET['vc_editable'] ) || ( isset( $_GET['vc_action'] ) && 'vc_inline' === $_GET['vc_action'] ) ) {
-		return true;
-	}
-	return false;
-}
-
-function amw_toolbox_strip_version_query( $src ) {
-	return $src ? remove_query_arg( 'ver', $src ) : '';
 }
 
 
@@ -744,163 +672,19 @@ function amw_toolbox_wc_conditional_styles() {
 }
 
 /* ═══════════════════════════════════════════════════════════════════════════
-   7. DUPLICATE CONTENT  (a "Duplicate" row action for posts, pages and CPTs)
+   8. YEAR OF THE SIGNATURE (used by [amw_firma]; there is no separate shortcode)
    ═══════════════════════════════════════════════════════════════════════════ */
 
-// Add a "Duplicate" link to the row actions of posts, pages and custom post types.
-if ( $amw_toolbox_o['enable_duplication'] ) {
-	add_filter( 'post_row_actions', 'amw_toolbox_duplicate_row_link', 10, 2 );
-	add_filter( 'page_row_actions', 'amw_toolbox_duplicate_row_link', 10, 2 );
-	add_action( 'admin_action_amw_toolbox_duplicate_post', 'amw_toolbox_duplicate_post' );
-}
-
 /**
- * Add the "Duplicate" action to a row, for users who can create that post type.
+ * Current year (site timezone), already escaped. With a start year in the past
+ * it returns a range, e.g. "2020" -> "2020–2026".
  *
- * @param array   $actions Row action links.
- * @param WP_Post $post    The post the row represents.
- * @return array
- */
-function amw_toolbox_duplicate_row_link( $actions, $post ) {
-	$type = get_post_type_object( $post->post_type );
-	if ( null === $type || ! current_user_can( $type->cap->create_posts ) ) {
-		return $actions;
-	}
-
-	$url = wp_nonce_url(
-		add_query_arg(
-			array(
-				'action'  => 'amw_toolbox_duplicate_post',
-				'post_id' => $post->ID,
-			),
-			admin_url( 'admin.php' )
-		),
-		'amw_toolbox_duplicate_post_' . $post->ID,
-		'amw_toolbox_duplicate_nonce'
-	);
-
-	$actions['amw_toolbox_duplicate'] = sprintf(
-		'<a href="%s" rel="permalink">%s</a>',
-		esc_url( $url ),
-		esc_html__( 'Duplicate', 'amw-toolbox' )
-	);
-
-	return $actions;
-}
-
-/**
- * Create a draft copy of a post and send the user to edit it.
- *
- * wp_insert_post() and add_post_meta() unslash the data they receive, so the
- * content, excerpt, title and every meta value are passed through wp_slash()
- * first. This is what keeps Divi (and other builders that store shortcodes or
- * JSON in post_content and post meta) from being corrupted on duplication,
- * which plain duplicate snippets get wrong.
- */
-function amw_toolbox_duplicate_post() {
-	$post_id = isset( $_GET['post_id'] ) ? absint( $_GET['post_id'] ) : 0;
-	if ( ! $post_id ) {
-		wp_die( esc_html__( 'No item ID was provided for duplication.', 'amw-toolbox' ) );
-	}
-
-	if ( ! isset( $_GET['amw_toolbox_duplicate_nonce'] )
-		|| ! wp_verify_nonce( sanitize_key( $_GET['amw_toolbox_duplicate_nonce'] ), 'amw_toolbox_duplicate_post_' . $post_id ) ) {
-		wp_die( esc_html__( 'The link you followed has expired. Please try again.', 'amw-toolbox' ) );
-	}
-
-	$post = get_post( $post_id );
-	if ( ! $post ) {
-		wp_die( esc_html__( 'The item to duplicate could not be loaded.', 'amw-toolbox' ) );
-	}
-
-	$type = get_post_type_object( $post->post_type );
-	if ( null === $type || ! current_user_can( $type->cap->create_posts ) || ! current_user_can( 'edit_post', $post_id ) ) {
-		wp_die( esc_html__( 'You are not allowed to duplicate this item.', 'amw-toolbox' ) );
-	}
-
-	$author   = wp_get_current_user();
-	$new_post = array(
-		'comment_status' => $post->comment_status,
-		'ping_status'    => $post->ping_status,
-		'menu_order'     => $post->menu_order,
-		'post_author'    => $author->ID,
-		'post_content'   => wp_slash( $post->post_content ),
-		'post_excerpt'   => wp_slash( $post->post_excerpt ),
-		'post_parent'    => $post->post_parent,
-		'post_password'  => $post->post_password,
-		'post_status'    => 'draft',
-		/* translators: %s: original item title. */
-		'post_title'     => wp_slash( sprintf( __( '%s (copy)', 'amw-toolbox' ), $post->post_title ) ),
-		'post_type'      => $post->post_type,
-		'to_ping'        => $post->to_ping,
-	);
-
-	$new_id = wp_insert_post( $new_post );
-	if ( is_wp_error( $new_id ) || ! $new_id ) {
-		wp_die( esc_html__( 'The item could not be duplicated.', 'amw-toolbox' ) );
-	}
-
-	// Copy taxonomy terms.
-	foreach ( get_object_taxonomies( $post->post_type ) as $taxonomy ) {
-		$terms = wp_get_object_terms( $post_id, $taxonomy, array( 'fields' => 'slugs' ) );
-		if ( ! is_wp_error( $terms ) ) {
-			wp_set_object_terms( $new_id, $terms, $taxonomy );
-		}
-	}
-
-	// Copy custom fields, skipping internals. Slash values so add_post_meta()
-	// stores them intact (e.g. Divi's _et_pb_* meta).
-	$skip = array( '_wp_old_slug', '_edit_lock', '_edit_last' );
-	foreach ( get_post_meta( $post_id ) as $key => $values ) {
-		if ( in_array( $key, $skip, true ) ) {
-			continue;
-		}
-		foreach ( $values as $value ) {
-			add_post_meta( $new_id, $key, wp_slash( maybe_unserialize( $value ) ) );
-		}
-	}
-
-	wp_safe_redirect(
-		add_query_arg(
-			array(
-				'action' => 'edit',
-				'post'   => $new_id,
-			),
-			admin_url( 'post.php' )
-		)
-	);
-	exit;
-}
-
-/* ═══════════════════════════════════════════════════════════════════════════
-   8. CURRENT-YEAR SHORTCODE  ([amw_year], ideal for a self-updating footer)
-   ═══════════════════════════════════════════════════════════════════════════ */
-
-// Register the current-year shortcode late, so the [year] alias can check
-// whether another plugin already claimed that name.
-if ( $amw_toolbox_o['enable_year_shortcode'] ) {
-	add_action( 'init', 'amw_toolbox_register_year_shortcode', 99 );
-}
-
-function amw_toolbox_register_year_shortcode() {
-	add_shortcode( 'amw_year', 'amw_toolbox_year_shortcode' );
-	// Convenience alias, only when nothing else uses [year].
-	if ( ! shortcode_exists( 'year' ) ) {
-		add_shortcode( 'year', 'amw_toolbox_year_shortcode' );
-	}
-}
-
-/**
- * Print the current year (site timezone). With a start year in the past it
- * prints a range, e.g. [amw_year start="2020"] -> "2020–2026".
- *
- * @param array $atts Shortcode attributes.
+ * @param string $start Optional start year.
  * @return string
  */
-function amw_toolbox_year_shortcode( $atts ) {
-	$atts    = shortcode_atts( array( 'start' => '' ), $atts, 'amw_year' );
+function amw_toolbox_current_year( $start = '' ) {
 	$current = wp_date( 'Y' );
-	$start   = preg_replace( '/[^0-9]/', '', (string) $atts['start'] );
+	$start   = preg_replace( '/[^0-9]/', '', (string) $start );
 
 	if ( '' !== $start && (int) $start > 0 && (int) $start < (int) $current ) {
 		return esc_html( $start . '–' . $current );
@@ -949,11 +733,12 @@ function amw_toolbox_register_firma_style() {
 function amw_toolbox_firma_args() {
 	$o = amw_toolbox_get_options();
 
-	// El autor, la URL y el color salen del panel; si estan vacios o no son
-	// validos, caemos a los valores por defecto. El filtro amw_firma_args queda
-	// por encima para poder sobrescribirlo todo desde codigo.
-	$autor   = ( '' !== trim( (string) $o['firma_autor'] ) ) ? $o['firma_autor'] : 'Álvaro Márquez';
-	$url     = ( '' !== trim( (string) $o['firma_url'] ) ) ? $o['firma_url'] : 'https://alvaromarquezweb.com';
+	// El autor y la URL salen del panel y por defecto estan vacios (sin autor no
+	// se pinta la linea de credito). El color cae al rojo por defecto si esta
+	// vacio. El filtro amw_firma_args queda por encima para poder sobrescribirlo
+	// todo desde codigo.
+	$autor   = trim( (string) $o['firma_autor'] );
+	$url     = trim( (string) $o['firma_url'] );
 	$corazon = ( '' !== trim( (string) $o['firma_corazon'] ) ) ? $o['firma_corazon'] : '#b33a2b';
 
 	$defaults = array(
@@ -969,12 +754,61 @@ function amw_toolbox_firma_args() {
 }
 
 /**
+ * Tipos de firma disponibles: cuatro de serie (corazon, web, desarrollo, creado)
+ * mas los que el usuario escribe en el panel, una por linea, "slug | texto". El
+ * texto admite {heart} (el corazon) y {creator} (la pastilla con el autor). Una
+ * linea propia con el mismo slug sustituye a la de serie.
+ *
+ * @param array $args Valores por defecto (amw_toolbox_firma_args()).
+ * @return array slug => plantilla. Nunca vacio.
+ */
+function amw_toolbox_firma_types( $args ) {
+	$tipos = array(
+		'corazon'    => trim( $args['hecho'] . ' {heart} ' . $args['por'] . ' {creator}' ),
+		'web'        => 'Diseño web por {creator}',
+		'desarrollo' => 'Desarrollado por {creator}',
+		'creado'     => 'Creado por {creator}',
+	);
+
+	$o = amw_toolbox_get_options();
+	foreach ( preg_split( '/\r\n|\r|\n/', (string) $o['firma_tipos'] ) as $linea ) {
+		if ( false === strpos( $linea, '|' ) ) {
+			continue;
+		}
+		list( $slug, $texto ) = array_map( 'trim', explode( '|', $linea, 2 ) );
+		$slug = sanitize_key( $slug );
+		if ( '' !== $slug && '' !== $texto ) {
+			$tipos[ $slug ] = $texto;
+		}
+	}
+
+	return $tipos;
+}
+
+/**
+ * Slug del tipo de firma por defecto (el elegido en el panel). Si ya no existe,
+ * vuelve a "corazon".
+ *
+ * @param array $tipos Resultado de amw_toolbox_firma_types().
+ * @return string
+ */
+function amw_toolbox_firma_default_type( $tipos ) {
+	$o     = amw_toolbox_get_options();
+	$slug  = sanitize_key( $o['firma_estilo'] );
+	return isset( $tipos[ $slug ] ) ? $slug : 'corazon';
+}
+
+/**
  * Pinta la firma del pie de pagina.
  *
  * Ejemplos de uso:
  *   [amw_firma]
  *   [amw_firma cliente="El Pizzaloriano" align="center"]
  *   [amw_firma color_corazon="#0a7"]
+ *   [amw_firma pastilla="simple"]
+ *   [amw_firma desde="2020"]
+ *   [amw_firma tipo="web"]
+ *   [amw_firma texto="Desarrollado por {creator}"]
  *
  * @param array $atts Atributos del shortcode.
  * @return string HTML de la firma.
@@ -987,6 +821,10 @@ function amw_toolbox_firma_shortcode( $atts ) {
 			'cliente'       => get_bloginfo( 'name' ), // Por defecto, el nombre del sitio.
 			'align'         => 'right',                 // right, left o center.
 			'color_corazon' => $args['corazon'],
+			'pastilla'      => '',                      // simple, clara, oscura o personalizada (por defecto, la del panel).
+			'desde'         => '',                      // Anio de inicio: desde="2020" -> 2020–2026.
+			'tipo'          => '',                      // Slug de un tipo definido en el panel.
+			'texto'         => '',                      // Texto propio, con {heart} y {creator}.
 		),
 		$atts,
 		'amw_firma'
@@ -1002,9 +840,9 @@ function amw_toolbox_firma_shortcode( $atts ) {
 	// Alineacion: solo admitimos left, center o right; cualquier otra cae a right.
 	$align = in_array( $atts['align'], array( 'left', 'center', 'right' ), true ) ? $atts['align'] : 'right';
 
-	// El anio es dinamico y reutiliza la logica de [amw_year] (sin duplicar codigo).
-	// Esa funcion ya devuelve el valor escapado con esc_html.
-	$anio = amw_toolbox_year_shortcode( array() );
+	// El anio es dinamico (zona horaria del sitio) y, con desde="2020", sale como
+	// rango 2020–2026. La funcion ya devuelve el valor escapado con esc_html.
+	$anio = amw_toolbox_current_year( $atts['desde'] );
 
 	// Cliente saneado como texto plano.
 	$cliente = sanitize_text_field( $atts['cliente'] );
@@ -1023,7 +861,7 @@ function amw_toolbox_firma_shortcode( $atts ) {
 	// Primera linea: (c) anio cliente. Todos los derechos reservados.
 	$linea_copyright = sprintf(
 		'© %1$s %2$s. %3$s',
-		$anio, // Ya escapado por [amw_year].
+		$anio, // Ya escapado por amw_toolbox_current_year().
 		esc_html( $cliente ),
 		esc_html( $args['derechos'] )
 	);
@@ -1032,11 +870,15 @@ function amw_toolbox_firma_shortcode( $atts ) {
 	// 'personalizada' usa los colores elegidos en el panel, inyectados como
 	// variables CSS en el propio elemento.
 	$opciones    = amw_toolbox_get_options();
+	$estilo      = sanitize_key( $atts['pastilla'] );
+	if ( ! in_array( $estilo, array( 'simple', 'clara', 'oscura', 'personalizada' ), true ) ) {
+		$estilo = $opciones['firma_pastilla'];
+	}
 	$badge_clase = 'amw-firma__badge';
 	$badge_style = '';
-	if ( 'oscura' === $opciones['firma_pastilla'] ) {
+	if ( 'oscura' === $estilo ) {
 		$badge_clase .= ' amw-firma__badge--oscura';
-	} elseif ( 'personalizada' === $opciones['firma_pastilla'] ) {
+	} elseif ( 'personalizada' === $estilo ) {
 		$badge_clase .= ' amw-firma__badge--personalizada';
 		$vars = array();
 		if ( ! empty( $opciones['firma_pastilla_bg'] ) ) {
@@ -1048,22 +890,51 @@ function amw_toolbox_firma_shortcode( $atts ) {
 		if ( ! empty( $vars ) ) {
 			$badge_style = ' style="' . esc_attr( implode( ';', $vars ) ) . '"';
 		}
+	} elseif ( 'simple' === $estilo ) {
+		// Firma simple: sin pastilla, solo el nombre (con enlace si hay URL).
+		$badge_clase = 'amw-firma__link';
 	} else {
 		$badge_clase .= ' amw-firma__badge--clara';
 	}
 
-	// Credito: Hecho con (corazon) por + pastilla con el logo y el nombre, enlazada
-	// a la web del autor. El SVG del logo es markup de confianza del propio plugin.
-	$credito = sprintf(
-		'%1$s <span class="amw-firma__heart" aria-hidden="true">♥</span> %2$s <a class="%6$s"%7$s href="%3$s" target="_blank" rel="noopener">%4$s<span class="amw-firma__name">%5$s</span></a>',
-		esc_html( $args['hecho'] ),
-		esc_html( $args['por'] ),
-		esc_url( $args['url'] ),
-		amw_toolbox_firma_logo(),
-		esc_html( $args['autor'] ),
-		esc_attr( $badge_clase ),
-		$badge_style
-	);
+	// Credito: Hecho con (corazon) por + pastilla con el logo y el nombre del
+	// autor. Solo se pinta si hay un autor configurado. Con URL, la pastilla es
+	// un enlace; sin URL, es un elemento sin enlace.
+	$credito = '';
+	if ( '' !== trim( (string) $args['autor'] ) ) {
+		$pastilla_contenido = amw_toolbox_firma_logo() . '<span class="amw-firma__name">' . esc_html( $args['autor'] ) . '</span>';
+		if ( '' !== trim( (string) $args['url'] ) ) {
+			$pastilla = sprintf(
+				'<a class="%1$s"%2$s href="%3$s" target="_blank" rel="noopener">%4$s</a>',
+				esc_attr( $badge_clase ),
+				$badge_style,
+				esc_url( $args['url'] ),
+				$pastilla_contenido
+			);
+		} else {
+			$pastilla = sprintf(
+				'<span class="%1$s"%2$s>%3$s</span>',
+				esc_attr( $badge_clase ),
+				$badge_style,
+				$pastilla_contenido
+			);
+		}
+		// Plantilla: el atributo texto manda, luego el tipo elegido, luego la
+		// firma elegida por defecto en el panel. Se escapa todo el texto y despues se sustituyen
+		// {heart} y {creator}, que son los unicos fragmentos con HTML.
+		$tipos = amw_toolbox_firma_types( $args );
+		if ( '' !== trim( (string) $atts['texto'] ) ) {
+			$plantilla = sanitize_text_field( $atts['texto'] );
+		} else {
+			$slug      = sanitize_key( $atts['tipo'] );
+			$plantilla = isset( $tipos[ $slug ] ) ? $tipos[ $slug ] : $tipos[ amw_toolbox_firma_default_type( $tipos ) ];
+		}
+		$credito = '<span class="amw-firma__credito">' . str_replace(
+			array( '{heart}', '{creator}' ),
+			array( '<span class="amw-firma__heart" aria-hidden="true">♥</span>', $pastilla ),
+			esc_html( $plantilla )
+		) . '</span>';
+	}
 
 	// Clases: base + modificador de alineacion solo cuando NO es la de por defecto
 	// (right), para que la firma por defecto salga como <p class="amw-firma">.
@@ -1082,7 +953,7 @@ function amw_toolbox_firma_shortcode( $atts ) {
 	// La firma es un contenedor flexible: con sitio va en una linea y, si no cabe,
 	// se parte sola en dos. Por eso no hay <br>.
 	return sprintf(
-		'<p class="%1$s"%2$s><span class="amw-firma__copy">%3$s</span><span class="amw-firma__credito">%4$s</span></p>',
+		'<p class="%1$s"%2$s><span class="amw-firma__copy">%3$s</span>%4$s</p>',
 		esc_attr( $clases ),
 		$style,
 		$linea_copyright,
@@ -1091,13 +962,11 @@ function amw_toolbox_firma_shortcode( $atts ) {
 }
 
 /**
- * Logo de la firma. Por defecto, el logo de Alvaro Marquez (AMW): un SVG inline
- * monocromo que hereda el color del texto (fill=currentColor), asi encaja en
- * footers claros y oscuros.
- *
- * Se pasa por el filtro amw_firma_logo para que cualquiera que use el plugin
- * pueda poner su propio logo, o una cadena vacia para no mostrar ninguno. Por
- * ejemplo, desde el functions.php del tema hijo:
+ * Logo de la firma. Por defecto no hay ninguno: se elige una imagen en el panel
+ * (biblioteca de medios) o se pasa por el filtro
+ * amw_firma_logo para poner un logo propio (un SVG inline monocromo que herede
+ * el color del texto con fill=currentColor encaja en footers claros y oscuros).
+ * Por ejemplo, desde el functions.php del tema hijo:
  *
  *     add_filter( 'amw_firma_logo', function () {
  *         return '<svg class="amw-firma__logo" fill="currentColor" viewBox="...">...</svg>';
@@ -1110,7 +979,17 @@ function amw_toolbox_firma_shortcode( $atts ) {
  * @return string
  */
 function amw_toolbox_firma_logo() {
-	$logo = '<svg class="amw-firma__logo" viewBox="0 0 156 198" fill="currentColor" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><path d="M90,0h-24L0,129.119995v68.880005l18-18v-24l24,24,27.120003-27.119995v45.119995l44.879997-44.880005,42,44.880005v-68.880005L90,0ZM78,24l27.120003,72s-8.872002,3.120003-26.879997,3.120003-27.120003-3.120003-27.120003-3.120003l26.879997-72ZM138,156l-24-26.880005-27.120003,26.880005v-44.880005l-44.880001,44.880005-24-24,30-30s11.916,3.120003,30.000004,3.120003,30-3.120003,30-3.120003l30,30v24Z"/></svg>';
+	// Icono elegido en el panel (biblioteca de medios). Se pinta como <img>, asi que
+	// no hereda el color del texto; para un SVG que lo herede, usa el filtro.
+	$logo = '';
+	$o    = amw_toolbox_get_options();
+	$id   = absint( $o['firma_logo'] );
+	if ( $id ) {
+		$url = wp_get_attachment_image_url( $id, 'medium' );
+		if ( $url ) {
+			$logo = '<img class="amw-firma__logo" src="' . esc_url( $url ) . '" alt="" decoding="async">';
+		}
+	}
 
 	return apply_filters( 'amw_firma_logo', $logo );
 }

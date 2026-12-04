@@ -31,22 +31,6 @@ function amw_toolbox_adminbar_known() {
 }
 
 /**
- * Dashboard widgets fallback labels (id => array( label, context )). Used before
- * the dashboard has been visited and captured. The live list is learned there.
- */
-function amw_toolbox_dashboard_known() {
-	return array(
-		'dashboard_right_now'       => array( __( 'At a Glance', 'amw-toolbox' ), 'normal' ),
-		'dashboard_activity'        => array( __( 'Activity', 'amw-toolbox' ), 'normal' ),
-		'dashboard_recent_comments' => array( __( 'Recent Comments', 'amw-toolbox' ), 'normal' ),
-		'dashboard_quick_press'     => array( __( 'Quick Draft', 'amw-toolbox' ), 'side' ),
-		'dashboard_primary'         => array( __( 'WordPress News & Events', 'amw-toolbox' ), 'side' ),
-		'e-dashboard-overview'      => array( __( 'Elementor Overview', 'amw-toolbox' ), 'normal' ),
-		'et_pb_dashboard_widget'    => array( __( 'Divi', 'amw-toolbox' ), 'normal' ),
-	);
-}
-
-/**
  * Default state: everything OFF / no-op. The plugin ships inert and only acts on
  * what the user explicitly enables, so activating it never changes a site by itself.
  */
@@ -58,7 +42,6 @@ function amw_toolbox_defaults() {
 		// Hide lists (arrays of slugs/ids) — empty = nothing hidden.
 		'hidden_menus'        => array(),
 		'hidden_adminbar'     => array(),
-		'hidden_dashboard'    => array(),
 
 		// Comments & admin experience
 		'disable_comments'          => false,
@@ -66,17 +49,18 @@ function amw_toolbox_defaults() {
 		'hide_admin_bar_front'      => false,
 		'hide_welcome_panel'        => false,
 		'disable_block_widgets'     => false,
+		'disable_font_library'      => false,
 		'hide_default_theme_notice' => false,
-		'keep_on_uninstall'         => false,
 		'disable_admin_email_check' => false,
 		'custom_admin_footer'       => false,
 		'admin_footer_text'         => '',
 		'block_dashboard_non_editors' => false,
-		'enable_duplication'        => false,
-		'enable_year_shortcode'     => false,
 		'enable_firma_shortcode'    => false,
-		'firma_autor'               => 'Álvaro Márquez',
-		'firma_url'                 => 'https://alvaromarquezweb.com',
+		'firma_autor'               => '',
+		'firma_url'                 => '',
+		'firma_estilo'              => 'corazon', // firma por defecto de [amw_firma] (slug del tipo)
+		'firma_tipos'               => '', // firmas propias, una por linea: slug | texto con {heart} y {creator}
+		'firma_logo'                => 0, // ID del adjunto (biblioteca de medios) que se pinta en la pastilla
 		'firma_corazon'             => '#b33a2b',
 		'firma_pastilla'            => 'clara', // clara | oscura | personalizada
 		'firma_pastilla_bg'         => '#ffffff', // fondo de la pastilla personalizada
@@ -101,13 +85,11 @@ function amw_toolbox_defaults() {
 
 		// Performance
 		'heartbeat_mode'            => 'default', // default | slow | off
-		'strip_version_query'       => false,
 		'remove_block_css'          => false,
 		'disable_dashicons'         => false,
 		'disable_oembed'            => false,
 		'disable_big_image_scaling' => false,
 		'disable_emojis'            => false,
-		'remove_jquery_migrate'     => false,
 		'disable_remote_block_patterns' => false,
 		'disabled_image_sizes'      => array(),
 		'revisions_mode'            => 'default', // default | limit | disable
@@ -139,13 +121,11 @@ function amw_toolbox_bool_keys() {
 		'hide_admin_bar_front',
 		'hide_welcome_panel',
 		'disable_block_widgets',
+		'disable_font_library',
 		'hide_default_theme_notice',
-		'keep_on_uninstall',
 		'disable_admin_email_check',
 		'custom_admin_footer',
 		'block_dashboard_non_editors',
-		'enable_duplication',
-		'enable_year_shortcode',
 		'enable_firma_shortcode',
 		'hide_wp_version',
 		'remove_powered_by',
@@ -162,13 +142,11 @@ function amw_toolbox_bool_keys() {
 		'header_referrer',
 		'header_hsts',
 		'header_permissions_policy',
-		'strip_version_query',
 		'remove_block_css',
 		'disable_dashicons',
 		'disable_oembed',
 		'disable_big_image_scaling',
 		'disable_emojis',
-		'remove_jquery_migrate',
 		'disable_remote_block_patterns',
 	);
 }
@@ -222,9 +200,17 @@ function amw_toolbox_is_shield_active() {
 }
 
 /**
+ * Is Wordfence active? Used only to show an overlap note next to the options it
+ * also covers: hiding the WordPress version, blocking user enumeration and
+ * disabling Application Passwords.
+ */
+function amw_toolbox_is_wordfence_active() {
+	return defined( 'WORDFENCE_VERSION' ) || class_exists( 'wordfence' );
+}
+
+/**
  * How many optimisations are currently enabled (for the panel summary).
  * Counts toggled booleans plus non-empty hide lists and non-default selects.
- * The keep_on_uninstall preference is not counted as an optimisation.
  */
 function amw_toolbox_active_count() {
 	$o     = amw_toolbox_get_options();
@@ -236,15 +222,12 @@ function amw_toolbox_active_count() {
 		amw_toolbox_divi_keys()
 	);
 	foreach ( $bools as $key ) {
-		if ( 'keep_on_uninstall' === $key ) {
-			continue;
-		}
 		if ( ! empty( $o[ $key ] ) ) {
 			$count++;
 		}
 	}
 
-	foreach ( array( 'hidden_menus', 'hidden_adminbar', 'hidden_dashboard', 'disabled_image_sizes' ) as $key ) {
+	foreach ( array( 'hidden_menus', 'hidden_adminbar', 'disabled_image_sizes' ) as $key ) {
 		if ( ! empty( $o[ $key ] ) ) {
 			$count++;
 		}
@@ -306,9 +289,6 @@ function amw_toolbox_sanitize( $input ) {
 	// remove_node, a no-op for unknown ids, and printed with esc_attr).
 	$clean['hidden_adminbar'] = amw_toolbox_sanitize_slug_list( isset( $input['hidden_adminbar'] ) ? $input['hidden_adminbar'] : array() );
 
-	// Dashboard widgets: same approach (remove_meta_box is a no-op for unknown ids).
-	$clean['hidden_dashboard'] = amw_toolbox_sanitize_slug_list( isset( $input['hidden_dashboard'] ) ? $input['hidden_dashboard'] : array() );
-
 	// Heartbeat mode.
 	$hb = isset( $input['heartbeat_mode'] ) ? sanitize_key( $input['heartbeat_mode'] ) : 'default';
 	$clean['heartbeat_mode'] = in_array( $hb, array( 'default', 'slow', 'off' ), true ) ? $hb : 'default';
@@ -329,6 +309,13 @@ function amw_toolbox_sanitize( $input ) {
 	// Firma del pie: creador, enlace y color del corazon.
 	$clean['firma_autor'] = isset( $input['firma_autor'] ) ? sanitize_text_field( wp_unslash( $input['firma_autor'] ) ) : '';
 	$clean['firma_url']   = isset( $input['firma_url'] ) ? esc_url_raw( wp_unslash( $input['firma_url'] ) ) : '';
+	// Icono de la pastilla: ID de un adjunto de imagen de la biblioteca de medios.
+	$logo_id = isset( $input['firma_logo'] ) ? absint( $input['firma_logo'] ) : 0;
+	$clean['firma_logo'] = ( $logo_id && wp_attachment_is_image( $logo_id ) ) ? $logo_id : 0;
+	// Firma por defecto (slug). Se valida al pintar: si ya no existe, se usa la de serie.
+	$clean['firma_estilo'] = isset( $input['firma_estilo'] ) ? sanitize_key( $input['firma_estilo'] ) : 'corazon';
+	// Firmas propias: una por linea ("slug | texto"). Texto plano; se interpreta al pintar.
+	$clean['firma_tipos'] = isset( $input['firma_tipos'] ) ? substr( sanitize_textarea_field( wp_unslash( $input['firma_tipos'] ) ), 0, 2000 ) : '';
 	$firma_hex = isset( $input['firma_corazon'] ) ? sanitize_text_field( wp_unslash( $input['firma_corazon'] ) ) : '';
 	if ( '' !== $firma_hex && '#' !== substr( $firma_hex, 0, 1 ) ) {
 		$firma_hex = '#' . $firma_hex;
@@ -337,7 +324,7 @@ function amw_toolbox_sanitize( $input ) {
 	$clean['firma_corazon'] = sanitize_hex_color( $firma_hex );
 	// Estilo de la pastilla: clara, oscura o personalizada (con colores propios).
 	$pastilla = isset( $input['firma_pastilla'] ) ? sanitize_key( $input['firma_pastilla'] ) : 'clara';
-	$clean['firma_pastilla'] = in_array( $pastilla, array( 'clara', 'oscura', 'personalizada' ), true ) ? $pastilla : 'clara';
+	$clean['firma_pastilla'] = in_array( $pastilla, array( 'simple', 'clara', 'oscura', 'personalizada' ), true ) ? $pastilla : 'clara';
 	// Colores de la pastilla personalizada (hex). Vacio si el valor no es valido.
 	$bg = isset( $input['firma_pastilla_bg'] ) ? sanitize_text_field( wp_unslash( $input['firma_pastilla_bg'] ) ) : '';
 	if ( '' !== $bg && '#' !== substr( $bg, 0, 1 ) ) {

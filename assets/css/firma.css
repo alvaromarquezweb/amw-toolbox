@@ -1,0 +1,125 @@
+/* Styles for the AMW Toolbox footer signature ([amw_firma]).
+   Only enqueued on pages that use the shortcode. The text and logo color is
+   inherited from the footer; only the heart uses its own color variable.
+
+   The signature is a flexible container: it stays on one line when there is
+   room and wraps into two on its own. Default alignment is to the right. */
+
+.amw-firma {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end; /* right por defecto */
+	gap: .35em .55em;
+	margin: 0;
+	font-size: .875rem;
+	line-height: 1.7;
+	letter-spacing: .01em;
+	text-align: right;
+}
+
+.amw-firma--left {
+	justify-content: flex-start;
+	text-align: left;
+}
+
+.amw-firma--center {
+	justify-content: center;
+	text-align: center;
+}
+
+/* The heart uses the element's CSS variable, with a fallback color. */
+.amw-firma__heart {
+	color: var(--amw-firma-heart, #b33a2b);
+}
+
+/* The credit phrase and the badge, centered with each other. */
+.amw-firma__credito {
+	display: inline-flex;
+	align-items: center;
+	flex-wrap: wrap;
+	justify-content: inherit;
+	gap: .45em;
+}
+
+/* Badge with the logo and the author name. Inherits the footer text color; the
+   background is chosen in the panel (clara, oscura or personalizada). */
+.amw-firma__badge {
+	display: inline-flex;
+	align-items: center;
+	gap: .5em;
+	padding: .32em .72em;
+	border-radius: 999px;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: none;
+	line-height: 1;
+	transition: background-color .2s ease;
+}
+
+/* Badge background according to the style chosen in the panel.
+   Clara: meant for dark footers. Oscura: for light footers.
+   Personalizada: uses the own colors injected as CSS variables. */
+.amw-firma__badge--clara {
+	background: rgba(255, 255, 255, .14);
+}
+
+.amw-firma__badge--clara:hover,
+.amw-firma__badge--clara:focus {
+	background: rgba(255, 255, 255, .24);
+}
+
+.amw-firma__badge--oscura {
+	background: rgba(0, 0, 0, .07);
+}
+
+.amw-firma__badge--oscura:hover,
+.amw-firma__badge--oscura:focus {
+	background: rgba(0, 0, 0, .13);
+}
+
+.amw-firma__badge--personalizada {
+	background: var(--amw-firma-badge-bg, rgba(0, 0, 0, .07));
+}
+
+.amw-firma__badge--personalizada:hover,
+.amw-firma__badge--personalizada:focus {
+	background: var(--amw-firma-badge-bg-hover, var(--amw-firma-badge-bg, rgba(0, 0, 0, .13)));
+}
+
+/* Icon: fixed size, at the text height (1.2em), whatever the image. It can be
+   changed with the --amw-firma-logo-size variable in the footer. The width is
+   capped at 4 times that height and the image fits inside the box without
+   distortion. The !important flags stop theme CSS (img { height: auto },
+   max-width: 100%...) from enlarging the icon and breaking the signature. The
+   same values are also in the <img> style attribute, which not even a theme
+   !important with an ID selector can override. */
+.amw-firma .amw-firma__logo {
+	display: block;
+	flex: none;
+	box-sizing: content-box;
+	height: var(--amw-firma-logo-size, 1.2em) !important;
+	max-height: var(--amw-firma-logo-size, 1.2em) !important;
+	width: auto !important;
+	max-width: calc(var(--amw-firma-logo-size, 1.2em) * 4) !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	object-fit: contain;
+}
+
+/* Simple signature: just the name, no badge. */
+.amw-firma__link {
+	display: inline-flex;
+	align-items: center;
+	gap: .4em;
+	color: inherit;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+a.amw-firma__link:hover,
+a.amw-firma__link:focus {
+	text-decoration-thickness: 2px;
+}

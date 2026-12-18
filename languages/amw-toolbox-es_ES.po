@@ -1,0 +1,788 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: AMW Toolbox\n"
+"Language: es_ES\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Domain: amw-toolbox\n"
+
+msgid "WordPress logo"
+msgstr "Logo de WordPress"
+
+msgid "Site name"
+msgstr "Nombre del sitio"
+
+msgid "Comments bubble"
+msgstr "Burbuja de comentarios"
+
+msgid "\"+ New\" button"
+msgstr "Botón «+ Nuevo»"
+
+msgid "Updates"
+msgstr "Actualizaciones"
+
+msgid "Front-end search"
+msgstr "Búsqueda del front"
+
+msgid "About WordPress"
+msgstr "Acerca de WordPress"
+
+msgid "WordPress.org"
+msgstr "WordPress.org"
+
+msgid "Documentation"
+msgstr "Documentación"
+
+msgid "Support forums"
+msgstr "Foros de soporte"
+
+msgid "Send feedback"
+msgstr "Enviar comentarios"
+
+msgid "Divi"
+msgstr "Divi"
+
+msgid "Settings"
+msgstr "Ajustes"
+
+msgid "You are not allowed to do this."
+msgstr "No tienes permiso para hacer esto."
+
+msgid "Deleted %d expired transients."
+msgstr "%d transitorios caducados borrados."
+
+msgid "Settings reset to defaults."
+msgstr "Ajustes restablecidos a los valores por defecto."
+
+msgid "AMW Toolbox"
+msgstr "AMW Toolbox"
+
+msgid "Deleting…"
+msgstr "Borrando…"
+
+msgid "Delete revisions"
+msgstr "Borrar revisiones"
+
+msgid "Deleted %d revisions"
+msgstr "%d revisiones borradas"
+
+msgid "Something went wrong. Please try again."
+msgstr "Algo ha ido mal. Inténtalo de nuevo."
+
+msgid "Hide"
+msgstr "Ocultar"
+
+msgid "Active optimizations: %d"
+msgstr "Optimizaciones activas: %d"
+
+msgid "Detected:"
+msgstr "Detectado:"
+
+msgid "Settings sections"
+msgstr "Secciones de ajustes"
+
+msgid "Admin Area"
+msgstr "Administración"
+
+msgid "Head"
+msgstr "Head"
+
+msgid "Security"
+msgstr "Seguridad"
+
+msgid "Performance"
+msgstr "Rendimiento"
+
+msgid "WooCommerce"
+msgstr "WooCommerce"
+
+msgid "Admin menu items"
+msgstr "Elementos del menú de administración"
+
+msgid "Check the top-level menus you want to hide from the sidebar. This list reflects the menus present on this site. The AMW menu stays visible so you can always reach this panel."
+msgstr "Marca los menús principales que quieras ocultar de la barra lateral. Esta lista refleja los menús presentes en este sitio. El menú AMW permanece visible para que siempre puedas volver a este panel."
+
+msgid "Admin bar"
+msgstr "Barra de administración"
+
+msgid "Check the top bar items you want to hide. This list reflects the admin bar on this site."
+msgstr "Marca los elementos de la barra superior que quieras ocultar. Esta lista refleja la barra de administración de este sitio."
+
+msgid "Comments"
+msgstr "Comentarios"
+
+msgid "Disable comments completely"
+msgstr "Desactivar los comentarios por completo"
+
+msgid "Removes comment support, its menu, and closes comments on the front end."
+msgstr "Quita el soporte de comentarios, su menú y los cierra en el front."
+
+msgid "Admin experience"
+msgstr "Experiencia de administración"
+
+msgid "Front admin bar"
+msgstr "Barra en el front"
+
+msgid "Hide the admin bar on the front end"
+msgstr "Ocultar la barra de administración en el front"
+
+msgid "Hides the top toolbar on the site for everyone except administrators."
+msgstr "Oculta la barra superior del sitio para todos menos los administradores."
+
+msgid "Welcome panel"
+msgstr "Panel de bienvenida"
+
+msgid "Hide the dashboard welcome panel"
+msgstr "Ocultar el panel de bienvenida del escritorio"
+
+msgid "Removes the \"Welcome to WordPress\" box from the dashboard."
+msgstr "Quita la caja «Bienvenido a WordPress» del escritorio."
+
+msgid "Admin notices"
+msgstr "Avisos de administración"
+
+msgid "Hide admin notices for non-administrators"
+msgstr "Ocultar avisos de administración a los no administradores"
+
+msgid "A cleaner admin for clients: users who cannot manage options stop seeing plugin and theme notices."
+msgstr "Una administración más limpia para clientes: los usuarios que no pueden gestionar opciones dejan de ver los avisos de plugins y temas."
+
+msgid "Block widgets"
+msgstr "Widgets de bloques"
+
+msgid "Disable the block-based widgets screen"
+msgstr "Desactivar la pantalla de widgets con bloques"
+
+msgid "Restores the classic widgets screen instead of the block editor."
+msgstr "Restaura la pantalla clásica de widgets en lugar del editor de bloques."
+
+msgid "Default theme check"
+msgstr "Comprobación del tema por defecto"
+
+msgid "Hide the \"default theme available\" Site Health check"
+msgstr "Ocultar la comprobación «Tener un tema por defecto disponible» de Salud del sitio"
+
+msgid "Removes the Site Health recommendation to keep a default (Twenty*) theme installed as a fallback."
+msgstr "Quita la recomendación de Salud del sitio que pide mantener un tema por defecto (Twenty*) instalado como respaldo."
+
+msgid "Admin email check"
+msgstr "Verificación del email de administración"
+
+msgid "Disable the periodic admin email verification"
+msgstr "Desactivar la verificación periódica del email de administración"
+
+msgid "Stops the \"Is this admin email still correct?\" screen that WordPress shows every few months."
+msgstr "Quita la pantalla «¿Sigue siendo correcto este email de administración?» que WordPress muestra cada pocos meses."
+
+msgid "Admin footer"
+msgstr "Pie del escritorio"
+
+msgid "Replace the admin footer text"
+msgstr "Reemplazar el texto del pie del escritorio"
+
+msgid "Replaces the \"Thank you for creating with WordPress\" text at the bottom of the admin. Enable and set the text below."
+msgstr "Reemplaza el texto «Gracias por crear con WordPress» del pie del escritorio. Actívalo y define el texto abajo."
+
+msgid "Admin footer text"
+msgstr "Texto del pie del escritorio"
+
+msgid "e.g. Site by Your Name"
+msgstr "p. ej. Web hecha por Tu Nombre"
+
+msgid "Shown only when \"Replace the admin footer text\" is enabled. Basic HTML, including links, is allowed. Leave empty to show no footer text."
+msgstr "Solo se muestra si «Reemplazar el texto del pie del escritorio» está activo. Se permite HTML básico, incluidos enlaces. Déjalo vacío para no mostrar texto en el pie."
+
+msgid "WordPress version"
+msgstr "Versión de WordPress"
+
+msgid "Hide the WordPress version"
+msgstr "Ocultar la versión de WordPress"
+
+msgid "Removes the version from the head, RSS feeds and HTTP headers."
+msgstr "Quita la versión del head, los feeds RSS y las cabeceras HTTP."
+
+msgid "X-Powered-By"
+msgstr "X-Powered-By"
+
+msgid "Remove the X-Powered-By header"
+msgstr "Quitar la cabecera X-Powered-By"
+
+msgid "Hides the PHP fingerprint sent in the response headers."
+msgstr "Oculta la huella de PHP que se envía en las cabeceras de respuesta."
+
+msgid "<head> cleanup"
+msgstr "Limpieza del <head>"
+
+msgid "Clean up the <head>"
+msgstr "Limpiar el <head>"
+
+msgid "Removes RSD, WLW, shortlinks and feed links."
+msgstr "Quita RSD, WLW, shortlinks y enlaces de feeds."
+
+msgid "XML-RPC"
+msgstr "XML-RPC"
+
+msgid "Disable XML-RPC"
+msgstr "Desactivar XML-RPC"
+
+msgid "Blocks a common attack vector. Leave off if you use the WP app or Jetpack."
+msgstr "Bloquea un vector de ataque habitual. Déjalo desactivado si usas la app de WordPress o Jetpack."
+
+msgid "XML-RPC hardening"
+msgstr "Endurecer XML-RPC"
+
+msgid "Remove the most-abused XML-RPC methods"
+msgstr "Quitar los métodos de XML-RPC más abusados"
+
+msgid "Keeps XML-RPC on but drops pingbacks and system.multicall (used for brute-force amplification and pingback attacks), and the X-Pingback header. Not needed if you disable XML-RPC above."
+msgstr "Mantiene XML-RPC activo pero quita los pingbacks y system.multicall (usados para amplificar la fuerza bruta y los ataques de pingback) y la cabecera X-Pingback. No hace falta si desactivas XML-RPC arriba."
+
+msgid "File editor"
+msgstr "Editor de archivos"
+
+msgid "Disable the theme/plugin file editor"
+msgstr "Desactivar el editor de archivos de temas y plugins"
+
+msgid "Defines DISALLOW_FILE_EDIT so code cannot be edited from the admin."
+msgstr "Define DISALLOW_FILE_EDIT para que no se pueda editar código desde el administrador."
+
+msgid "User enumeration"
+msgstr "Enumeración de usuarios"
+
+msgid "Block user enumeration"
+msgstr "Bloquear la enumeración de usuarios"
+
+msgid "Blocks ?author=N scans and the public REST users endpoints for logged-out visitors."
+msgstr "Bloquea los escaneos ?author=N y los endpoints REST de usuarios públicos para visitantes no identificados."
+
+msgid "Application Passwords"
+msgstr "Contraseñas de aplicación"
+
+msgid "Disable Application Passwords"
+msgstr "Desactivar las contraseñas de aplicación"
+
+msgid "Turns off the WordPress Application Passwords feature."
+msgstr "Desactiva la función de contraseñas de aplicación de WordPress."
+
+msgid "X-Content-Type-Options"
+msgstr "X-Content-Type-Options"
+
+msgid "Send the nosniff header"
+msgstr "Enviar la cabecera nosniff"
+
+msgid "Stops browsers from MIME-sniffing responses away from the declared content type."
+msgstr "Impide que los navegadores adivinen (MIME-sniffing) un tipo de contenido distinto al declarado."
+
+msgid "X-Frame-Options"
+msgstr "X-Frame-Options"
+
+msgid "Send SAMEORIGIN"
+msgstr "Enviar SAMEORIGIN"
+
+msgid "Blocks other sites from framing yours (clickjacking). Leave off if you embed this site elsewhere."
+msgstr "Impide que otros sitios enmarquen el tuyo (clickjacking). Déjalo desactivado si incrustas este sitio en otro sitio."
+
+msgid "Referrer-Policy"
+msgstr "Referrer-Policy"
+
+msgid "Send strict-origin-when-cross-origin"
+msgstr "Enviar strict-origin-when-cross-origin"
+
+msgid "Sends only the origin as the referrer when navigating to other sites."
+msgstr "Envía solo el origen como referente al navegar a otros sitios."
+
+msgid "HSTS"
+msgstr "HSTS"
+
+msgid "Send Strict-Transport-Security (HSTS)"
+msgstr "Enviar Strict-Transport-Security (HSTS)"
+
+msgid "Forces HTTPS for a year, including subdomains. WARNING: only enable on sites fully served over HTTPS; a wrong setup can make the site unreachable for a while. Only sent on HTTPS requests."
+msgstr "Fuerza HTTPS durante un año, incluidos los subdominios. AVISO: actívalo solo en sitios servidos completamente por HTTPS; una configuración incorrecta puede dejar el sitio inaccesible durante un tiempo. Solo se envía en peticiones HTTPS."
+
+msgid "Permissions-Policy"
+msgstr "Permissions-Policy"
+
+msgid "Send a restrictive Permissions-Policy"
+msgstr "Enviar una Permissions-Policy restrictiva"
+
+msgid "Disables camera, microphone and geolocation for the whole site. Leave off if the site legitimately uses any of them."
+msgstr "Desactiva cámara, micrófono y geolocalización en todo el sitio. Déjalo desactivado si el sitio usa alguno de forma legítima."
+
+msgid "Heartbeat API"
+msgstr "API Heartbeat"
+
+msgid "Leave as default"
+msgstr "Dejar por defecto"
+
+msgid "Slow down (~60s)"
+msgstr "Ralentizar (~60s)"
+
+msgid "Disable completely"
+msgstr "Desactivar por completo"
+
+msgid "Controls the periodic AJAX pings. \"Disable\" also turns off autosave and post locking."
+msgstr "Controla las peticiones AJAX periódicas. «Desactivar por completo» también apaga el autoguardado y el bloqueo de entradas."
+
+msgid "Block editor CSS"
+msgstr "CSS del editor de bloques"
+
+msgid "Remove the front-end block (Gutenberg) CSS"
+msgstr "Quitar el CSS de bloques (Gutenberg) en el front"
+
+msgid "Dequeues wp-block-library, global styles and classic theme styles on the front. Leave off if any page uses core blocks."
+msgstr "Quita wp-block-library, los estilos globales y los estilos clásicos del tema en el front. Déjalo desactivado si alguna página usa bloques del núcleo."
+
+msgid "Dashicons"
+msgstr "Dashicons"
+
+msgid "Disable Dashicons on the front end"
+msgstr "Desactivar Dashicons en el front"
+
+msgid "Removes the Dashicons CSS for logged-out visitors. Kept for logged-in users (admin bar)."
+msgstr "Quita el CSS de Dashicons para visitantes no identificados. Se mantiene para usuarios identificados (barra de administración)."
+
+msgid "oEmbed"
+msgstr "oEmbed"
+
+msgid "Disable oEmbed"
+msgstr "Desactivar oEmbed"
+
+msgid "Removes the discovery links and the front-end wp-embed.js. Leave off if you embed external content in posts."
+msgstr "Quita los enlaces de descubrimiento y el wp-embed.js del front. Déjalo desactivado si incrustas contenido externo en las entradas."
+
+msgid "Large image scaling"
+msgstr "Escalado de imágenes grandes"
+
+msgid "Disable automatic scaling of big images"
+msgstr "Desactivar el escalado automático de imágenes grandes"
+
+msgid "Stops WordPress from creating a downscaled \"-scaled\" copy of uploads above ~2560px."
+msgstr "Impide que WordPress cree una copia «-scaled» reducida de las subidas por encima de ~2560px."
+
+msgid "Emojis"
+msgstr "Emojis"
+
+msgid "Disable emojis"
+msgstr "Desactivar los emojis"
+
+msgid "Removes the emoji script, styles, TinyMCE plugin, feed/email filters and the s.w.org dns-prefetch."
+msgstr "Quita el script y los estilos de emojis, el plugin de TinyMCE, los filtros de feed/correo y el dns-prefetch a s.w.org."
+
+msgid "Divi can also disable WordPress emojis (Theme Options -> Performance). On a Divi site, manage it there and leave this off so it is in one place."
+msgstr "Divi también puede desactivar los emojis de WordPress (Opciones del tema -> Rendimiento). En una web con Divi, gestiónalo ahí y deja esto apagado para tenerlo en un solo sitio."
+
+msgid "Remote block patterns"
+msgstr "Patrones de bloques remotos"
+
+msgid "Disable remote block patterns"
+msgstr "Desactivar los patrones de bloques remotos"
+
+msgid "Stops WordPress fetching block patterns from the wp.org directory. Fewer external calls; leave off if you use those patterns."
+msgstr "Impide que WordPress descargue patrones de bloques del directorio de wp.org. Menos llamadas externas; déjalo desactivado si usas esos patrones."
+
+msgid "Post revisions"
+msgstr "Revisiones de entradas"
+
+msgid "New revisions"
+msgstr "Revisiones nuevas"
+
+msgid "Keep only the latest…"
+msgstr "Conservar solo las últimas…"
+
+msgid "Disable revisions"
+msgstr "Desactivar las revisiones"
+
+msgid "How many revisions WordPress keeps per post from now on. Uses the WP_POST_REVISIONS constant, and is skipped if it is already defined in wp-config.php."
+msgstr "Cuántas revisiones conserva WordPress por entrada a partir de ahora. Usa la constante WP_POST_REVISIONS y se omite si ya está definida en wp-config.php."
+
+msgid "Existing revisions"
+msgstr "Revisiones existentes"
+
+msgid "Delete existing revisions"
+msgstr "Borrar las revisiones existentes"
+
+msgid "Permanently removes revisions already stored in the database. Manual and irreversible; make sure you have a backup."
+msgstr "Elimina de forma permanente las revisiones ya guardadas en la base de datos. Manual e irreversible; asegúrate de tener una copia de seguridad."
+
+msgid "Trash"
+msgstr "Papelera"
+
+msgid "Empty trash"
+msgstr "Vaciar la papelera"
+
+msgid "Leave as default (30 days)"
+msgstr "Dejar por defecto (30 días)"
+
+msgid "Empty after…"
+msgstr "Vaciar tras…"
+
+msgid "days"
+msgstr "días"
+
+msgid "How often trashed items are permanently deleted. Uses EMPTY_TRASH_DAYS, and is skipped if already defined in wp-config.php. 0 disables the trash entirely (items are deleted immediately)."
+msgstr "Cada cuánto se borran definitivamente los elementos de la papelera. Usa EMPTY_TRASH_DAYS y se omite si ya está definida en wp-config.php. 0 desactiva la papelera por completo (los elementos se borran al instante)."
+
+msgid "Image sizes"
+msgstr "Tamaños de imagen"
+
+msgid "Check the image sizes you do NOT want WordPress to generate on new uploads. Existing images are not affected. Note: thumbnail and medium are used by the admin and most themes; leave them unless you are sure."
+msgstr "Marca los tamaños de imagen que NO quieres que WordPress genere en las nuevas subidas. Las imágenes existentes no se ven afectadas. Nota: el administrador y la mayoría de temas usan thumbnail y medium; déjalos salvo que sepas lo que haces."
+
+msgid "Skip"
+msgstr "Omitir"
+
+msgid "These options only appear and act while Divi is active."
+msgstr "Estas opciones solo aparecen y actúan mientras Divi está activo."
+
+msgid "Viewport"
+msgstr "Viewport"
+
+msgid "Fix the Divi viewport (allow zoom)"
+msgstr "Corregir el viewport de Divi (permitir zoom)"
+
+msgid "Replaces Divi's viewport tag so users can pinch-to-zoom."
+msgstr "Sustituye la etiqueta viewport de Divi para que los usuarios puedan hacer zoom con los dedos."
+
+msgid "Projects"
+msgstr "Projects"
+
+msgid "Disable the Divi Projects (portfolio) post type"
+msgstr "Desactivar el tipo de contenido Projects (portfolio) de Divi"
+
+msgid "Removes the Projects post type and its categories/tags, including its admin menu and public URLs. Enable only on sites that do not use the Divi portfolio."
+msgstr "Elimina el tipo de contenido Projects y sus categorías/etiquetas, incluido su menú en el escritorio y sus URLs públicas. Actívalo solo en webs que no usen el portfolio de Divi."
+
+msgid "These options only appear and act while WooCommerce is active."
+msgstr "Estas opciones solo aparecen y actúan mientras WooCommerce está activo."
+
+msgid "Analytics"
+msgstr "Analytics"
+
+msgid "Disable WooCommerce Analytics"
+msgstr "Desactivar WooCommerce Analytics"
+
+msgid "Removes the Analytics feature and its menu."
+msgstr "Quita la función Analytics y su menú."
+
+msgid "Marketplace ads"
+msgstr "Anuncios del Marketplace"
+
+msgid "Hide marketing and promotion notices"
+msgstr "Ocultar avisos de marketing y promociones"
+
+msgid "Removes the admin inbox promotions and the payment/extension suggestions."
+msgstr "Quita las promociones de la bandeja de administración y las sugerencias de pasarelas/extensiones."
+
+msgid "Marketplace suggestions"
+msgstr "Sugerencias del Marketplace"
+
+msgid "Hide Marketplace suggestions and product ads"
+msgstr "Ocultar las sugerencias del Marketplace y los anuncios de productos"
+
+msgid "Removes the in-admin extension and marketplace suggestions."
+msgstr "Quita las sugerencias de extensiones y del marketplace dentro del administrador."
+
+msgid "Usage tracking"
+msgstr "Seguimiento de uso"
+
+msgid "Disable the WooCommerce tracker"
+msgstr "Desactivar el tracker de WooCommerce"
+
+msgid "Forces WooCommerce usage tracking off."
+msgstr "Fuerza la desactivación del seguimiento de uso de WooCommerce."
+
+msgid "Extensions menu"
+msgstr "Menú Extensiones"
+
+msgid "Hide the WooCommerce Extensions (Marketplace) submenu"
+msgstr "Ocultar el submenú Extensiones (Marketplace) de WooCommerce"
+
+msgid "Removes WooCommerce -> Extensions from the admin menu."
+msgstr "Quita WooCommerce → Extensiones del menú de administración."
+
+msgid "Store styles"
+msgstr "Estilos de la tienda"
+
+msgid "Load WooCommerce styles only on store pages"
+msgstr "Cargar los estilos de WooCommerce solo en las páginas de la tienda"
+
+msgid "Dequeues WooCommerce CSS everywhere except shop, cart, checkout and account. Leave off if you use Woo shortcodes or blocks on other pages."
+msgstr "Quita el CSS de WooCommerce en todas partes salvo tienda, carrito, pago y cuenta. Déjalo desactivado si usas shortcodes o bloques de Woo en otras páginas."
+
+msgid "Reset"
+msgstr "Restablecer"
+
+msgid "Reset all AMW Toolbox settings to their defaults? Everything will be turned off except the two login protections."
+msgstr "¿Restablecer todos los ajustes de AMW Toolbox a sus valores por defecto? Se apagará todo salvo las dos protecciones del login."
+
+msgid "Reset to defaults"
+msgstr "Restablecer a valores por defecto"
+
+msgid "Sets every option back to its default (the two login protections stay on) and clears all hide lists. This cannot be undone."
+msgstr "Devuelve cada opción a su valor por defecto (las dos protecciones del login siguen activadas) y vacía todas las listas de ocultación. No se puede deshacer."
+
+msgid "Expired transients"
+msgstr "Transitorios caducados"
+
+msgid "Delete expired transients (%d)"
+msgstr "Borrar transitorios caducados (%d)"
+
+msgid "Removes expired transient rows left in the options table. Safe: transients are a cache and are recreated as needed."
+msgstr "Elimina las filas de transitorios caducados que quedan en la tabla de opciones. Seguro: los transitorios son una caché y se recrean cuando hacen falta."
+
+msgid "Delete all post revisions?"
+msgstr "¿Borrar todas las revisiones de entradas?"
+
+msgid "This will permanently delete %s revisions. This cannot be undone."
+msgstr "Esto borrará de forma permanente %s revisiones. No se puede deshacer."
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Cleanup and hardening toolbox for WordPress: hides the WP fingerprint, disables comments, trims the &lt;head&gt;, adds light login protections, tunes performance and offers a footer signature shortcode. Everything is toggleable from AMW &rarr; AMW Toolbox."
+msgstr "Caja de herramientas de limpieza y hardening para WordPress: oculta la huella de WP, desactiva los comentarios, recorta el &lt;head&gt;, añade protecciones ligeras al acceso, ajusta el rendimiento y ofrece un shortcode de firma de pie. Todo se activa desde AMW &rarr; AMW Toolbox."
+
+msgid "Dashboard access"
+msgstr "Acceso al escritorio"
+
+msgid "Block the dashboard for users without editing permission"
+msgstr "Bloquear el escritorio a los usuarios sin permisos de edición"
+
+msgid "Logged-in users who cannot edit content (subscribers and custom roles without edit permission, such as a bookings manager) are redirected out of /wp-admin to the front page. Administrators and editors are unaffected. This also blocks the profile screen, so an administrator must reset those users' passwords for them. AJAX (admin-ajax.php), admin-post.php form handlers and WP-Cron are never blocked, and logged-out visitors still reach the login screen. The redirect target can be changed per role with the amw_toolbox_dashboard_redirect filter."
+msgstr "Los usuarios con sesión iniciada que no pueden editar contenido (suscriptores y roles personalizados sin permiso de edición, como un gestor de reservas) son redirigidos fuera de /wp-admin a la portada, incluida la pantalla de perfil. Los administradores y editores no se ven afectados. Como esto también bloquea la pantalla de perfil, un administrador debe restablecer la contraseña de esos usuarios. Las peticiones AJAX (admin-ajax.php), los gestores de formularios admin-post.php y WP-Cron nunca se bloquean, y los visitantes sin sesión siguen llegando a la pantalla de acceso. El destino de la redirección se puede cambiar por rol con el filtro amw_toolbox_dashboard_redirect."
+
+msgid "Utilities"
+msgstr "Utilidades"
+
+msgid "Optional extras that add a capability to WordPress or the admin, instead of hiding, cleaning or hardening something."
+msgstr "Extras opcionales que añaden una capacidad a WordPress o al escritorio, en lugar de ocultar, limpiar o reforzar algo."
+
+msgid "Maintenance"
+msgstr "Mantenimiento"
+
+msgid "RSS feeds"
+msgstr "Feeds RSS"
+
+msgid "Disable all RSS feeds"
+msgstr "Desactivar todos los feeds RSS"
+
+msgid "Turns off every RSS and Atom feed (posts, comments, categories, authors) by redirecting the feed URLs to the home page, and removes the feed links from the <head>. Useful on client sites without a blog. Leave off if something consumes your feed, such as an email service (Mailchimp RSS) or a podcast."
+msgstr "Desactiva todos los feeds RSS y Atom (entradas, comentarios, categorías, autores) redirigiendo las URL de feed a la portada, y quita los enlaces de feed del <head>. Útil en webs de cliente sin blog. Déjalo desactivado si algo consume tu feed, como un servicio de email (Mailchimp RSS) o un pódcast."
+
+msgid "Yoast SEO can also do this in SEO -> Advanced -> Crawl optimization. If you use Yoast, manage it there and leave this off so it stays in one place."
+msgstr "Yoast SEO también puede hacer esto en SEO -> Avanzado -> Optimización del rastreo. Si usas Yoast, gestiónalo ahí y deja esta desactivada para tenerlo en un solo sitio."
+
+msgid "Footer signature"
+msgstr "Firma del pie"
+
+msgid "Enable the [amw_firma] footer credit shortcode"
+msgstr "Activar el shortcode [amw_firma] de firma del pie"
+
+msgid "e.g. Your Name"
+msgstr "p. ej. Tu nombre"
+
+msgid "Signature creator"
+msgstr "Creador de la firma"
+
+msgid "Signature link"
+msgstr "Enlace de la firma"
+
+msgid "URL the creator name links to. Leave empty to show the name without a link."
+msgstr "URL a la que enlaza el nombre del creador. Déjalo vacío para mostrar el nombre sin enlace."
+
+msgid "Heart color"
+msgstr "Color del corazón"
+
+msgid "Hex color of the heart, for example #b33a2b. Leave empty for the default red."
+msgstr "Color hexadecimal del corazón, por ejemplo #b33a2b. Déjalo vacío para el rojo por defecto."
+
+msgid "Shield Security can also do this. If you use Shield, manage it there and leave this off so it stays in one place."
+msgstr "Shield Security también puede encargarse de esto. Si usas Shield, gestiónalo ahí y deja esta desactivada para tenerlo en un solo sitio."
+
+msgid "Anonymous REST API"
+msgstr "REST API anónima"
+
+msgid "Block the REST API for logged-out visitors"
+msgstr "Bloquear la REST API para visitantes sin sesión"
+
+msgid "Returns a 401 for REST requests from visitors who are not logged in. This can break front-end blocks, forms or plugins that use the REST API, so only enable it if your front end does not need it. oEmbed stays allowed, and you can allow more routes with the amw_toolbox_rest_anon_allowed_routes filter."
+msgstr "Devuelve un 401 en las peticiones REST de visitantes sin sesión. Puede romper bloques, formularios o plugins del front que usen la REST API, así que actívalo solo si tu front no la necesita. oEmbed sigue permitido, y puedes permitir más rutas con el filtro amw_toolbox_rest_anon_allowed_routes."
+
+msgid "The REST API is restricted to logged-in users on this site."
+msgstr "La REST API está restringida a usuarios con sesión en este sitio."
+
+msgid "Pill style"
+msgstr "Estilo de la pastilla"
+
+msgid "Light pill (for dark footers)"
+msgstr "Pastilla clara (para footers oscuros)"
+
+msgid "Dark pill (for light footers)"
+msgstr "Pastilla oscura (para footers claros)"
+
+msgid "Custom (choose the colors)"
+msgstr "Personalizada (elige los colores)"
+
+msgid "Pill background color"
+msgstr "Color de fondo de la pastilla"
+
+msgid "Only applies when the pill style is Custom."
+msgstr "Solo se aplica cuando el estilo de la pastilla es Personalizada."
+
+msgid "Pill hover color"
+msgstr "Color al pasar el ratón"
+
+msgid "Pill background when the pointer is over it. Only applies to the Custom style."
+msgstr "Fondo de la pastilla al pasar el ratón por encima. Solo se aplica al estilo Personalizada."
+
+msgid "Font library"
+msgstr "Biblioteca de fuentes"
+
+msgid "Hide the WordPress font library"
+msgstr "Ocultar la biblioteca de fuentes de WordPress"
+
+msgid "Disables the core font manager (the site editor, the Appearance -> Fonts page added in WordPress 7.0, and its REST endpoints). Fonts already installed keep working. Useful on Divi sites, where fonts uploaded here do not appear in the builder anyway; manage fonts in Divi instead."
+msgstr "Desactiva el gestor de fuentes del núcleo (el editor de sitio, la página Apariencia -> Fuentes que añade WordPress 7.0 y sus endpoints REST). Las fuentes ya instaladas siguen funcionando. Útil en webs con Divi, donde las fuentes subidas aquí no aparecen en el constructor; gestiónalas en Divi."
+
+msgid "Wordfence can also do this (in its options). If you use Wordfence, manage it there and leave this off so it stays in one place."
+msgstr "Wordfence también puede hacer esto (en sus opciones). Si usas Wordfence, gestiónalo allí y deja esto desactivado para tenerlo en un solo sitio."
+
+msgid "Search options, for example xml"
+msgstr "Buscar opciones, por ejemplo xml"
+
+msgid "Search options"
+msgstr "Buscar opciones"
+
+msgid "No options match your search."
+msgstr "Ninguna opción coincide con la búsqueda."
+
+msgid "Information exposure and access"
+msgstr "Exposición de información y acceso"
+
+msgid "XML-RPC and file editing"
+msgstr "XML-RPC y edición de archivos"
+
+msgid "Login"
+msgstr "Inicio de sesión"
+
+msgid "Honeypot"
+msgstr "Honeypot"
+
+msgid "Add a hidden trap field to the login form"
+msgstr "Añadir un campo señuelo oculto al formulario de login"
+
+msgid "Adds an invisible field to the login form that people never see but simple bots fill in. If it arrives filled, the login is rejected. Real users, XML-RPC, the REST API and application passwords are not affected. On by default. Developers can force it on or off with the amw_login_honeypot_enabled filter."
+msgstr "Añade al formulario de login un campo invisible que las personas nunca ven pero que los bots sencillos rellenan. Si llega relleno, se rechaza el acceso. No afecta a los usuarios reales, a XML-RPC, a la API REST ni a las contraseñas de aplicación. Activado por defecto. Los desarrolladores pueden forzarlo o desactivarlo con el filtro amw_login_honeypot_enabled."
+
+msgid "Error messages"
+msgstr "Mensajes de error"
+
+msgid "Show one generic message for failed logins"
+msgstr "Mostrar un único mensaje genérico en los accesos fallidos"
+
+msgid "Replaces the messages that reveal whether a username or email exists (unknown user, wrong password, empty fields) with a single \"The credentials you entered are not correct.\" Any other error, such as blocked cookies, two-factor or security plugin notices, is left unchanged. Only applies to the WordPress login screen. On by default."
+msgstr "Sustituye los mensajes que revelan si existe un usuario o un correo (usuario desconocido, contraseña incorrecta, campos vacíos) por uno solo: \"Las credenciales que has introducido no son correctas.\" Cualquier otro error, como cookies bloqueadas, doble factor o avisos de plugins de seguridad, se deja tal cual. Solo se aplica a la pantalla de acceso de WordPress. Activado por defecto."
+
+msgid "Website"
+msgstr "Sitio web"
+
+msgid "The credentials you entered are not correct."
+msgstr "Las credenciales que has introducido no son correctas."
+
+msgid "HTTP security headers"
+msgstr "Cabeceras HTTP de seguridad"
+
+msgid "Front end"
+msgstr "Front"
+
+msgid "Background and media"
+msgstr "Segundo plano y medios"
+
+msgid "More information"
+msgstr "Más información"
+
+msgid "Important information"
+msgstr "Información importante"
+
+msgid "Overlaps with another plugin"
+msgstr "Coincide con otro plugin"
+
+msgid "Name shown in the creator pill of the signature. Leave empty to hide the credit line."
+msgstr "Nombre que aparece en la pastilla del creador de la firma. Déjalo vacío para ocultar la línea de crédito."
+
+msgid "Signature icon"
+msgstr "Icono de la firma"
+
+msgid "Optional image shown inside the creator pill, before the name. Choose it from the media library (a transparent PNG or an SVG works best). It is always shown small, at the height of the text, so the size of the file does not matter. Leave it empty for no icon."
+msgstr "Imagen opcional que se muestra dentro de la pastilla del creador, antes del nombre. Elígela de la biblioteca de medios (un PNG transparente o un SVG funcionan mejor). Siempre se muestra pequeño, a la altura del texto, así que el tamaño del archivo no importa. Déjala vacía para no usar icono."
+
+msgid "Choose image"
+msgstr "Elegir imagen"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Choose the signature icon"
+msgstr "Elige el icono de la firma"
+
+msgid "Use this icon"
+msgstr "Usar este icono"
+
+msgid "Signature style"
+msgstr "Estilo de la firma"
+
+msgid "The text of the credit line that [amw_firma] prints by default. You can use another one in a single place with [amw_firma tipo=\"web\"] (the name is the one shown in brackets), or add your own below."
+msgstr "El texto de la línea de crédito que imprime [amw_firma] por defecto. Puedes usar otro en un sitio concreto con [amw_firma tipo=\"web\"] (el nombre es el que aparece entre corchetes), o añadir los tuyos debajo."
+
+msgid "Custom signatures"
+msgstr "Firmas propias"
+
+msgid "Optional. One signature per line, written as: name | text. Use {creator} for the creator pill and {heart} for the heart (optional). They then appear in the style list above and can be used with [amw_firma tipo=\"name\"]. You can also write the text directly with [amw_firma texto=\"Desarrollado por {creator}\"]."
+msgstr "Opcional. Una firma por línea, escrita así: nombre | texto. Usa {creator} para la pastilla del creador y {heart} para el corazón (opcional). Después aparecen en la lista de estilos de arriba y se pueden usar con [amw_firma tipo=\"nombre\"]. También puedes escribir el texto directamente con [amw_firma texto=\"Desarrollado por {creator}\"]."
+
+msgid "Simple shows only the name, with no pill. Otherwise the name sits in a pill whose background is light, dark, or custom with your own colors. You can also choose it in one place with [amw_firma pastilla=\"simple\"]."
+msgstr "Simple muestra solo el nombre, sin pastilla. En otro caso el nombre va en una pastilla con fondo claro, oscuro o personalizado con tus colores. También puedes elegirlo en un sitio concreto con [amw_firma pastilla=\"simple\"]."
+
+msgid "Simple (no pill, just the name)"
+msgstr "Simple (sin pastilla, solo el nombre)"
+
+msgid "Signature"
+msgstr "Firma"
+
+msgid "Registers [amw_firma], a footer credit with the year (it updates on its own), the site or client name and a credit line such as \"Hecho con ♥ por\" with the creator. Put it in a Text module in your footer. Choose its style and set the creator, the link and the heart color below.\n\nUsage:\n[amw_firma]\n[amw_firma cliente=\"Client name\" desde=\"2020\" align=\"center\"]\n[amw_firma tipo=\"web\"]\n[amw_firma pastilla=\"simple\"]\n[amw_firma texto=\"Desarrollado por {creator}\"]\n\nAttributes: cliente (default: the site name), desde (start year, prints 2020–2026), align (left, center or right), tipo (signature style), pastilla (simple, clara, oscura or personalizada), texto (your own text, with {creator} and {heart}), color_corazon (heart color, hex)."
+msgstr "Registra [amw_firma], una firma de pie con el año (se actualiza solo), el nombre del sitio o del cliente y una línea de crédito como \"Hecho con ♥ por\" con el creador. Ponlo en un módulo de Texto del pie. Elige debajo su estilo y define el creador, el enlace y el color del corazón.\n\nUso:\n[amw_firma]\n[amw_firma cliente=\"Nombre del cliente\" desde=\"2020\" align=\"center\"]\n[amw_firma tipo=\"web\"]\n[amw_firma pastilla=\"simple\"]\n[amw_firma texto=\"Desarrollado por {creator}\"]\n\nAtributos: cliente (por defecto, el nombre del sitio), desde (año de inicio, imprime 2020–2026), align (left, center o right), tipo (estilo de la firma), pastilla (simple, clara, oscura o personalizada), texto (tu propio texto, con {creator} y {heart}), color_corazon (color del corazón, hex)."
+
+msgid "Made with"
+msgstr "Hecho con"
+
+msgid "by"
+msgstr "por"
+
+msgid "All rights reserved."
+msgstr "Todos los derechos reservados."
+
+msgid "Web design by {creator}"
+msgstr "Diseño web por {creator}"
+
+msgid "Developed by {creator}"
+msgstr "Desarrollado por {creator}"
+
+msgid "Created by {creator}"
+msgstr "Creado por {creator}"
+
+msgid "AMW Toolbox needs AMW Core %s or later, installed and active."
+msgstr "AMW Toolbox necesita AMW Core %s o posterior, instalado y activo."
+
+msgid "Cleanup, hardening and performance tweaks for WordPress, each one switchable."
+msgstr "Ajustes de limpieza, seguridad y rendimiento para WordPress, cada uno se activa por separado."
+
+#: includes/settings-page.php
+msgid "Reset & cleanup"
+msgstr "Restablecer y limpiar"
+
+#: includes/settings-page.php
+msgid "Start over, or clean up the database. To copy this configuration to another site, use the export in the AMW panel."
+msgstr "Empieza de cero o limpia la base de datos. Para copiar esta configuración a otra web, usa la exportación del panel AMW."
